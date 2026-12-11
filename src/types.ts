@@ -14,6 +14,11 @@ export interface FoodItem {
 }
 export interface Theme { bg: string; surface: string; text: string; muted: string; accent: string }
 
+/** Things the dashboard can track; the user picks which ones appear in the top bar. */
+export type CatId = 'health' | 'sleep' | 'water' | 'gym' | 'food' | 'habits' | 'work' | 'study' | 'mood';
+
+export interface Goals { waterMl: number; sleepH: number; gymMin: number; workH: number; studyH: number }
+
 export interface Settings {
   habits: Habit[];
   meds: Med[];
@@ -22,10 +27,14 @@ export interface Settings {
   theme: Theme;
   lang: Lang;
   kcalGoal?: number;
+  dashboard?: CatId[];    // categories shown on the home screen, in order
+  goals?: Goals;
+  buddy?: boolean;        // the little reminder cat (default on)
 }
 
 export interface Exercise { name: string; sets?: number; reps?: number; weightKg?: number; minutes?: number }
-export interface FoodLog { id: string; foodId?: string; name: string; amount: number; unit: Unit; grams: number; kcal: number }
+export interface FoodLog { id: string; foodId?: string; name: string; amount: number; unit: Unit; grams: number; kcal: number; at?: string }
+export interface WaterLog { at: string; ml: number } // at = "HH:MM"
 
 export interface DayEntry {
   rating?: number | null;
@@ -34,6 +43,7 @@ export interface DayEntry {
   health?: { sleepHours?: number; meds?: Record<string, boolean>; note?: string };
   gym?: { minutes?: number; exercises?: Exercise[] };
   food?: FoodLog[];
+  water?: { ml?: number; log?: WaterLog[] };
   work?: { hours?: number; note?: string };
   study?: { hours?: number; subject?: string; note?: string };
 }

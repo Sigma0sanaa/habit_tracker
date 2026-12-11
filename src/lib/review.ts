@@ -26,7 +26,7 @@ export function hasData(d: DayEntry | undefined): boolean {
     Object.values(d.habits ?? {}).some(Boolean) ||
     d.health?.sleepHours || Object.values(d.health?.meds ?? {}).some(Boolean) ||
     d.gym?.minutes || d.gym?.exercises?.length ||
-    d.food?.length || d.work?.hours || d.study?.hours,
+    d.food?.length || d.water?.ml || d.work?.hours || d.study?.hours,
   );
 }
 

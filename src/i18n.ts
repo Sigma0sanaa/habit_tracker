@@ -28,6 +28,14 @@ const mn = {
   weekdays: ['Ня', 'Да', 'Мя', 'Лх', 'Пү', 'Ба', 'Бя'],
   months: ['1-р сар', '2-р сар', '3-р сар', '4-р сар', '5-р сар', '6-р сар', '7-р сар', '8-р сар', '9-р сар', '10-р сар', '11-р сар', '12-р сар'],
   todayBtn: 'Өнөөдөр', saved: 'Хадгалсан', of: '/', days: 'өдөр',
+  water: 'Ус', mood: 'Сэтгэл', ml_: 'мл', l: 'л',
+  dashTitle: 'Өдрийн хяналт', addCats: 'Нэмэх', pickTitle: 'Юуг хянах вэ?', pickHint: 'Нүүр дэлгэц дээр харагдах хэсгүүдээ чагтлаарай.',
+  done: 'Болсон', cancel: 'Болих', dayProgress: 'өдрийн биелэлт', timeline: 'Өнөөдрийн цагийн хуваарь', now: 'Одоо',
+  noCats: 'Дээрх «+ Нэмэх» товчоор хянах зүйлсээ сонгоорой',
+  catDesc: { health: 'Эм, биеийн байдал', sleep: 'Хэдэн цаг унтсан', water: 'Уусан усны хэмжээ', gym: 'Дасгал, хөдөлгөөн', food: 'Хоол, калори', habits: 'Өдөр тутмын дадал', work: 'Ажилласан цаг', study: 'Хичээл, суралцах', mood: 'Үнэлгээ, тэмдэглэл' },
+  goals: 'Зорилтууд', waterGoal: 'Ус (мл)', sleepGoal: 'Нойр (цаг)', gymGoal: 'Дасгал (мин)', workGoal: 'Ажил (цаг)', studyGoal: 'Хичээл (цаг)',
+  drink: 'Уух', waterLog: 'Өнөөдөр уусан', buddy: 'Туслах муур', buddyHint: 'Хийгээгүй зүйлсийг тань сануулна', open: 'Нээх', later: 'Дараа',
+  back: 'Буцах', home: 'Нүүр', prevDay: 'Өмнөх өдөр', goToday: 'Өнөөдөр рүү', hideBar: 'Нуух', showBar: 'Харуулах',
 };
 
 const en: typeof mn = {
@@ -58,6 +66,14 @@ const en: typeof mn = {
   weekdays: ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'],
   months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
   todayBtn: 'Today', saved: 'Saved', of: '/', days: 'days',
+  water: 'Water', mood: 'Mood', ml_: 'ml', l: 'L',
+  dashTitle: 'Daily watch', addCats: 'Add', pickTitle: 'What do you want to track?', pickHint: 'Tick the sections you want on your home screen.',
+  done: 'Done', cancel: 'Cancel', dayProgress: 'day progress', timeline: "Today's timeline", now: 'Now',
+  noCats: 'Pick what to track with the «+ Add» button above',
+  catDesc: { health: 'Medicine, how you feel', sleep: 'Hours slept', water: 'How much you drank', gym: 'Workout, movement', food: 'Meals, calories', habits: 'Daily habits', work: 'Hours worked', study: 'Study, learning', mood: 'Rating, journal' },
+  goals: 'Goals', waterGoal: 'Water (ml)', sleepGoal: 'Sleep (h)', gymGoal: 'Workout (min)', workGoal: 'Work (h)', studyGoal: 'Study (h)',
+  drink: 'Drink', waterLog: 'Drunk today', buddy: 'Helper cat', buddyHint: 'Reminds you what is left to do', open: 'Open', later: 'Later',
+  back: 'Back', home: 'Home', prevDay: 'Previous day', goToday: 'Go to today', hideBar: 'Hide', showBar: 'Show',
 };
 
 export type Dict = typeof mn;

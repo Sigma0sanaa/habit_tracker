@@ -4,7 +4,8 @@ import { useApp, useDebouncedText } from '../store';
 import { Check, Icon, LazyInput, Section, Stepper, fmtH } from './ui';
 import { BASE_FOODS } from '../data/foods';
 import { kcalFor, gramsFor, num, unitsFor } from '../lib/calories';
-import { newId } from '../defaults';
+import { DEFAULT_GOALS, newId } from '../defaults';
+import { hhmm } from '../lib/categories';
 
 type Save = (p: DayEntry) => void;
 interface P { day: DayEntry; save: Save }
@@ -43,7 +44,7 @@ export function HabitsSection({ day, save }: P) {
 }
 
 /* ---------------- health ---------------- */
-export function HealthSection({ day, save }: P) {
+export function HealthSection({ day, save, withSleep = true }: P & { withSleep?: boolean }) {
   const { settings, t } = useApp();
   const meds = settings.meds.filter(m => !m.archived);
   const sleep = day.health?.sleepHours ?? 0;
@@ -51,11 +52,13 @@ export function HealthSection({ day, save }: P) {
   return (
     <Section id="health" icon={Icon.health} title={t.health}
       summary={<>{sleep ? <><b>{fmtH(sleep)}</b>{t.h}</> : '—'}{meds.length > 0 && <> · {taken}/{meds.length} {t.meds.toLowerCase()}</>}</>}>
-      <div>
-        <span className="label">{t.sleep}</span>
-        <Stepper value={sleep} step={0.5} max={16} unit={t.h} format={fmtH}
-          onChange={v => save({ health: { sleepHours: v } })} />
-      </div>
+      {withSleep && (
+        <div>
+          <span className="label">{t.sleep}</span>
+          <Stepper value={sleep} step={0.5} max={16} unit={t.h} format={fmtH}
+            onChange={v => save({ health: { sleepHours: v } })} />
+        </div>
+      )}
       <div>
         <span className="label">{t.meds}</span>
         {meds.length === 0 ? <p className="muted small" style={{ margin: 0 }}>{t.noMeds}</p> : (
@@ -75,6 +78,60 @@ export function HealthSection({ day, save }: P) {
         <span className="label">{t.note}</span>
         <DebouncedArea rows={2} value={day.health?.note ?? ''} onSave={v => save({ health: { note: v } })} />
       </div>
+    </Section>
+  );
+}
+
+/* ---------------- sleep ---------------- */
+export function SleepSection({ day, save }: P) {
+  const { settings, t } = useApp();
+  const sleep = day.health?.sleepHours ?? 0;
+  const goal = settings.goals?.sleepH ?? DEFAULT_GOALS.sleepH;
+  return (
+    <Section id="sleep" icon={Icon.sleep} title={t.sleep} summary={sleep ? <><b>{fmtH(sleep)}</b>{t.h}</> : '—'}>
+      <div className="row between">
+        <Stepper value={sleep} step={0.5} max={16} unit={t.h} format={fmtH} onChange={v => save({ health: { sleepHours: v } })} />
+        <span className="muted small">{t.goals}: {fmtH(goal)}{t.h}</span>
+      </div>
+      <div className="chips">
+        {[5, 6, 7, 7.5, 8, 9].map(v => (
+          <button key={v} className="chip" aria-pressed={sleep === v} onClick={() => save({ health: { sleepHours: v } })}>{fmtH(v)}{t.h}</button>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+/* ---------------- water ---------------- */
+export function WaterSection({ day, save }: P) {
+  const { settings, t } = useApp();
+  const ml = day.water?.ml ?? 0;
+  const log = day.water?.log ?? [];
+  const goal = settings.goals?.waterMl ?? DEFAULT_GOALS.waterMl;
+  const add = (n: number) => save({ water: { ml: ml + n, log: [...log, { at: hhmm(), ml: n }] } });
+  const remove = (i: number) => save({ water: { ml: Math.max(0, ml - log[i].ml), log: log.filter((_, j) => j !== i) } });
+  const pct = Math.min(100, Math.round((ml / goal) * 100));
+  return (
+    <Section id="water" icon={Icon.water} title={t.water} summary={ml ? <><b>{ml}</b>{t.ml_}</> : '—'}>
+      <div className="glass" style={{ ['--fill' as string]: `${pct}%` }}>
+        <div className="glass-v"><b>{ml}</b><span>/ {goal} {t.ml_}</span></div>
+        <i />
+      </div>
+      <div className="row" style={{ flexWrap: 'wrap', gap: 8 }}>
+        {[150, 250, 500].map(n => <button key={n} className="btn ghost" onClick={() => add(n)}>+{n} {t.ml_}</button>)}
+      </div>
+      {log.length > 0 && (
+        <div>
+          <span className="label">{t.waterLog}</span>
+          <div className="chips">
+            {log.map((w, i) => (
+              <span key={i} className="chip">{w.at} · {w.ml}{t.ml_}
+                <button className="x" style={{ width: 22, height: 22, marginRight: -8 }} aria-label={t.remove} onClick={() => remove(i)}>{Icon.x}</button>
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
     </Section>
   );
 }
@@ -143,7 +200,7 @@ export function FoodSection({ day, save }: P) {
     if (!picked) return;
     const a = num(amount);
     if (!a) return;
-    save({ food: [...logs, { id: newId(), foodId: picked.id, name: foodName(picked, lang), amount: a, unit, grams: Math.round(gramsFor(picked, a, unit)), kcal: kcalFor(picked, a, unit) }] });
+    save({ food: [...logs, { id: newId(), foodId: picked.id, name: foodName(picked, lang), amount: a, unit, grams: Math.round(gramsFor(picked, a, unit)), kcal: kcalFor(picked, a, unit), at: hhmm() }] });
     setPicked(null);
   };
   const preview = picked ? kcalFor(picked, num(amount), unit) : 0;
