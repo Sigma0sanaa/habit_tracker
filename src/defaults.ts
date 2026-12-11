@@ -1,4 +1,7 @@
-import type { Settings, Theme } from './types';
+import type { CatId, Goals, Settings, Theme } from './types';
+
+export const DEFAULT_DASHBOARD: CatId[] = ['sleep', 'water', 'gym', 'food', 'health', 'habits'];
+export const DEFAULT_GOALS: Goals = { waterMl: 2000, sleepH: 8, gymMin: 30, workH: 8, studyH: 2 };
 
 export const THEME_PRESETS: { id: string; name: string; theme: Theme }[] = [
   { id: 'graphite', name: 'Graphite', theme: { bg: '#0f0f10', surface: '#1a1a1c', text: '#e8e8e8', muted: '#8a8a90', accent: '#d4d4d8' } },
@@ -32,6 +35,9 @@ export function defaultSettings(): Settings {
     theme: THEME_PRESETS[0].theme,
     lang: 'mn',
     kcalGoal: 2200,
+    dashboard: DEFAULT_DASHBOARD,
+    goals: DEFAULT_GOALS,
+    buddy: true,
   };
 }
 
@@ -39,5 +45,5 @@ export function defaultSettings(): Settings {
 export function withDefaults(s: Partial<Settings> | null): Settings {
   const d = defaultSettings();
   if (!s) return d;
-  return { ...d, ...s, theme: { ...d.theme, ...(s.theme ?? {}) } };
+  return { ...d, ...s, theme: { ...d.theme, ...(s.theme ?? {}) }, goals: { ...DEFAULT_GOALS, ...(s.goals ?? {}) } };
 }

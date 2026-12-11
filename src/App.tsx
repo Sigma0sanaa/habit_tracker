@@ -1,32 +1,28 @@
 import { useState } from 'react';
 import { AppProvider, useApp } from './store';
-import { TodayPage } from './pages/TodayPage';
+import { Dashboard } from './pages/Dashboard';
 import { MonthPage } from './pages/MonthPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { LoginPage } from './pages/LoginPage';
 import { Icon } from './components/ui';
 import { today } from './lib/dates';
 
-type Tab = 'today' | 'month' | 'settings';
+type View = 'home' | 'month' | 'settings';
 
 function Shell() {
   const { t } = useApp();
-  const [tab, setTab] = useState<Tab>('today');
+  const [view, setView] = useState<View>('home');
   const [dayKey, setDayKey] = useState(today());
-  const go = (k: Tab) => { setTab(k); window.scrollTo({ top: 0 }); };
+  const go = (v: View) => { setView(v); window.scrollTo({ top: 0 }); };
 
+  if (view === 'home') {
+    return <Dashboard dayKey={dayKey} setDayKey={setDayKey} openMonth={() => go('month')} openSettings={() => go('settings')} />;
+  }
   return (
     <div className="app">
-      {tab === 'today' && <TodayPage dayKey={dayKey} setDayKey={setDayKey} />}
-      {tab === 'month' && <MonthPage openDay={k => { setDayKey(k); go('today'); }} />}
-      {tab === 'settings' && <SettingsPage />}
-      <nav className="nav">
-        {(['today', 'month', 'settings'] as Tab[]).map(k => (
-          <button key={k} aria-current={tab === k ? 'page' : undefined} onClick={() => go(k)}>
-            {Icon[k]}<span>{t[k]}</span>
-          </button>
-        ))}
-      </nav>
+      <button className="backbtn" onClick={() => go('home')}>{Icon.left}<span>{t.home}</span></button>
+      {view === 'month' && <MonthPage openDay={k => { setDayKey(k); go('home'); }} />}
+      {view === 'settings' && <SettingsPage />}
     </div>
   );
 }

@@ -1,4 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { createContext, useContext, useState, type ReactNode } from 'react';
+
+/** Inside a dashboard panel a section shows only its body (the panel has its own header). */
+export const BareSections = createContext(false);
 
 const P = (d: ReactNode) => (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{d}</svg>
@@ -20,6 +23,17 @@ export const Icon = {
   x: P(<path d="M7 7l10 10M17 7 7 17" />),
   plus: P(<path d="M12 5v14M5 12h14" />),
   moon: P(<path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" />),
+  sleep: P(<><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z" /><path d="M15 4h3l-3 3.5h3" /></>),
+  water: P(<path d="M12 3.5s6 6.4 6 10.6a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5Z" />),
+  mood: P(<><circle cx="12" cy="12" r="8.5" /><path d="M8.5 14a4.2 4.2 0 0 0 7 0M9 9.8h.01M15 9.8h.01" /></>),
+  menu: P(<path d="M4.5 7h15M4.5 12h15M4.5 17h15" />),
+  layers: P(<><path d="m12 4 8.5 4.5L12 13 3.5 8.5Z" /><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16 12 20.5 20.5 16" /></>),
+  target: P(<><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.2" /><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5" /></>),
+  up: P(<path d="m7 14.5 5-5 5 5" />),
+  down: P(<path d="m7 9.5 5 5 5-5" />),
+  toEnd: P(<><path d="m6 6.5 7 5.5-7 5.5Z" fill="currentColor" /><path d="M17 6v12" /></>),
+  prev: P(<path d="m15 6.5-7 5.5 7 5.5Z" fill="currentColor" />),
+  paw: P(<><circle cx="7" cy="10" r="1.8" /><circle cx="10.5" cy="6.5" r="1.8" /><circle cx="14.5" cy="6.5" r="1.8" /><circle cx="18" cy="10" r="1.8" /><path d="M8 16.5c0-2.5 2-4.5 4-4.5s4 2 4 4.5c0 1.6-1.5 2.5-4 2.5s-4-.9-4-2.5Z" /></>),
 };
 
 export function Section({ id, icon, title, summary, children, defaultOpen = false }: {
@@ -28,6 +42,7 @@ export function Section({ id, icon, title, summary, children, defaultOpen = fals
   const storeKey = `ht:open:${id}`;
   const [open, setOpen] = useState(() => { const v = localStorage.getItem(storeKey); return v === null ? defaultOpen : v === '1'; });
   const toggle = () => { setOpen(o => { localStorage.setItem(storeKey, o ? '0' : '1'); return !o; }); };
+  if (useContext(BareSections)) return <div className="sec-body bare">{children}</div>;
   return (
     <section className="sec" data-open={open}>
       <button className="sec-head" onClick={toggle} aria-expanded={open}>
