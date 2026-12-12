@@ -1,4 +1,4 @@
-import type { FoodItem, Unit } from '../types';
+import type { FoodItem, FoodLog, Unit } from '../types';
 
 /** Parse user input into a finite, non-negative number (empty/invalid → 0). */
 export function num(v: unknown): number {
@@ -21,6 +21,17 @@ export function gramsFor(food: FoodItem, amount: number, unit: Unit): number {
 
 export function kcalFor(food: FoodItem, amount: number, unit: Unit): number {
   return Math.round((gramsFor(food, amount, unit) * food.kcalPer100g) / 100);
+}
+
+/** Grams of protein to one decimal; undefined when the food has no protein value. */
+export function proteinFor(food: FoodItem, amount: number, unit: Unit): number | undefined {
+  if (food.proteinPer100g === undefined) return undefined;
+  return Math.round((gramsFor(food, amount, unit) * food.proteinPer100g) / 10) / 10;
+}
+
+/** Total protein of logged foods; entries without a value count as 0. */
+export function totalProtein(logs: FoodLog[]): number {
+  return Math.round(logs.reduce((a, f) => a + (f.protein || 0), 0) * 10) / 10;
 }
 
 /** Units that make sense for a food. */

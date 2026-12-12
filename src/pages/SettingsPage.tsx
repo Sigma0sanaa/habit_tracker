@@ -28,7 +28,7 @@ export function SettingsPage() {
   const { settings, saveSettings, t, repo, user } = useApp();
   const habits = settings.habits.filter(h => !h.archived);
   const meds = settings.meds.filter(m => !m.archived);
-  const [food, setFood] = useState({ name: '', kcal: '', pcs: '' });
+  const [food, setFood] = useState({ name: '', kcal: '', protein: '', pcs: '' });
 
   // Color pickers fire continuously while dragging: preview live, save once it settles.
   const timer = useRef<number>();
@@ -44,8 +44,8 @@ export function SettingsPage() {
   const addFood = () => {
     const kcal = num(food.kcal);
     if (!food.name.trim() || !kcal) return;
-    saveSettings({ foods: [...settings.foods, { id: newId(), name: food.name.trim(), kcalPer100g: kcal, gramsPerPcs: num(food.pcs) || undefined, custom: true }] });
-    setFood({ name: '', kcal: '', pcs: '' });
+    saveSettings({ foods: [...settings.foods, { id: newId(), name: food.name.trim(), kcalPer100g: kcal, proteinPer100g: food.protein.trim() ? num(food.protein) : undefined, gramsPerPcs: num(food.pcs) || undefined, custom: true }] });
+    setFood({ name: '', kcal: '', protein: '', pcs: '' });
   };
 
   return (
@@ -110,15 +110,16 @@ export function SettingsPage() {
       <div className="editlist">
         {settings.foods.map(f => (
           <div className="item" key={f.id}>
-            <span className="nm">{f.name} <span className="muted small">{f.kcalPer100g} {t.kcal}/100{t.g}{f.gramsPerPcs ? ` · 1 ${t.pcs} = ${f.gramsPerPcs}${t.g}` : ''}</span></span>
+            <span className="nm">{f.name} <span className="muted small">{f.kcalPer100g} {t.kcal}{f.proteinPer100g !== undefined && ` · ${t.protein.toLowerCase()} ${f.proteinPer100g}${t.g}`} / 100{t.g}{f.gramsPerPcs ? ` · 1 ${t.pcs} = ${f.gramsPerPcs}${t.g}` : ''}</span></span>
             <button className="x" aria-label={t.remove} onClick={() => saveSettings({ foods: settings.foods.filter(x => x.id !== f.id) })}>{Icon.x}</button>
           </div>
         ))}
       </div>
       <div className="adder" style={{ flexWrap: 'wrap' }}>
-        <input className="field" style={{ flex: '1 1 160px' }} placeholder={t.name} value={food.name} onChange={e => setFood({ ...food, name: e.target.value })} />
-        <input className="field" style={{ width: 110 }} inputMode="decimal" placeholder={t.kcalPer100} value={food.kcal} onChange={e => setFood({ ...food, kcal: e.target.value })} />
-        <input className="field" style={{ width: 110 }} inputMode="decimal" placeholder={t.gramsPerPcs} value={food.pcs} onChange={e => setFood({ ...food, pcs: e.target.value })} />
+        <input className="field" style={{ flex: '1 1 100%' }} placeholder={t.name} value={food.name} onChange={e => setFood({ ...food, name: e.target.value })} />
+        <input className="field" style={{ flex: '1 1 130px', width: 130 }} inputMode="decimal" placeholder={t.kcalPer100} value={food.kcal} onChange={e => setFood({ ...food, kcal: e.target.value })} />
+        <input className="field" style={{ flex: '1 1 130px', width: 130 }} inputMode="decimal" placeholder={t.proteinPer100} value={food.protein} onChange={e => setFood({ ...food, protein: e.target.value })} />
+        <input className="field" style={{ flex: '1 1 130px', width: 130 }} inputMode="decimal" placeholder={t.gramsPerPcs} value={food.pcs} onChange={e => setFood({ ...food, pcs: e.target.value })} />
         <button className="btn" onClick={addFood} disabled={!food.name.trim() || !num(food.kcal)}>{t.add}</button>
       </div>
       <div className="row" style={{ marginTop: 12 }}>

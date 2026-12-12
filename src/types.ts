@@ -8,6 +8,7 @@ export interface FoodItem {
   name: string;      // display name (mn)
   nameEn?: string;
   kcalPer100g: number;
+  proteinPer100g?: number; // missing when the user did not enter it
   gramsPerPcs?: number;
   gramsPerCup?: number;
   custom?: boolean;
@@ -39,7 +40,7 @@ export interface Settings {
 }
 
 export interface Exercise { name: string; sets?: number; reps?: number; weightKg?: number; minutes?: number }
-export interface FoodLog { id: string; foodId?: string; name: string; amount: number; unit: Unit; grams: number; kcal: number; at?: string }
+export interface FoodLog { id: string; foodId?: string; name: string; amount: number; unit: Unit; grams: number; kcal: number; protein?: number; at?: string }
 export interface WaterLog { at: string; ml: number } // at = "HH:MM"
 
 export interface DayEntry {
