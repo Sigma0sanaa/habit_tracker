@@ -24,6 +24,9 @@ export interface Goals { waterMl: number; sleepH: number; gymMin: number; workH:
 export type AnimalId = 'bunny' | 'mystic' | 'fox' | 'star' | 'dog';
 export interface Pet { animal: AnimalId; color: string }
 
+/** What the person agreed to, and when. Ages 16-17 state that a parent or guardian agreed. */
+export interface Consent { version: string; at: number; age: '18+' | '16-17' }
+
 export interface Settings {
   habits: Habit[];
   meds: Med[];
@@ -36,6 +39,7 @@ export interface Settings {
   goals?: Goals;
   buddy?: boolean;        // show the helper pet on the home screen (default on)
   pet?: Pet;
+  consent?: Consent;      // missing until the privacy policy is accepted
   reminderHours?: number; // phone reminder after this many hours without an entry
 }
 

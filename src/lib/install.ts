@@ -11,6 +11,9 @@ const device = (): Device => ({ ua: navigator.userAgent, platform: navigator.pla
 export const isIOS = ({ ua, platform, touchPoints }: Device = device()) =>
   /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
 
+/** Browsers inside Facebook, Messenger and Instagram: they can't install apps, and Google refuses to sign people in there. */
+export const isInApp = (ua = navigator.userAgent) => /FBAN|FBAV|FB_IAB|Instagram/.test(ua);
+
 /** iOS can report display-mode: standalone outside the installed app; navigator.standalone is the reliable one there. */
 export const standaloneFor = (d: Device, { displayMode, navigatorStandalone }: { displayMode: boolean; navigatorStandalone?: boolean }) =>
   isIOS(d) ? navigatorStandalone === true : displayMode;
@@ -21,8 +24,7 @@ export const isStandalone = () => standaloneFor(device(), {
 });
 
 export function statusFor(d: Device, { standalone, canPrompt, accepted }: { standalone: boolean; canPrompt: boolean; accepted: boolean }): InstallStatus {
-  // Browsers inside Facebook, Messenger and Instagram cannot install anything.
-  if (/FBAN|FBAV|FB_IAB|Instagram/.test(d.ua)) return 'inapp';
+  if (isInApp(d.ua)) return 'inapp';
   // The browser only offers this when the app is not installed, so it outranks display-mode.
   if (canPrompt) return 'prompt';
   if (standalone) return 'installed';

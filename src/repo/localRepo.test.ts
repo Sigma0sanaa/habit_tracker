@@ -30,6 +30,13 @@ describe('localRepo', () => {
     repo.watchRange('u', '2026-12-01', '2026-12-31', d => { got = d; });
     expect(Object.keys(got).sort()).toEqual(['2026-12-01', '2026-12-31']);
   });
+  it('exports everything that was saved', async () => {
+    const repo = createLocalRepo(new MemStorage());
+    await repo.saveSettings('u', { lang: 'en' });
+    await repo.saveDay('u', '2026-12-01', { rating: 5 });
+    await repo.saveDay('other', '2026-12-01', { rating: 1 });
+    expect(await repo.exportData('u')).toEqual({ settings: { lang: 'en' }, days: { '2026-12-01': { rating: 5 } } });
+  });
   it('deepMerge ignores undefined', () => {
     expect(deepMerge({ a: 1 }, { a: undefined } as any)).toEqual({ a: 1 });
   });

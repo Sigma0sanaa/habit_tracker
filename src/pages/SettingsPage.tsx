@@ -4,6 +4,8 @@ import { DEFAULT_GOALS, THEME_PRESETS, newId } from '../defaults';
 import type { Goals } from '../types';
 import { Icon, LazyInput } from '../components/ui';
 import { PetPicker } from '../components/PetPicker';
+import { AccountData } from '../components/AccountData';
+import { PRIVACY_URL } from '../lib/consent';
 import { InstallApp } from '../components/InstallApp';
 import { ReminderSettings } from '../components/ReminderSettings';
 import { num } from '../lib/calories';
@@ -162,6 +164,10 @@ export function SettingsPage() {
           <button className="btn ghost" onClick={() => repo.signOut()}>{t.signOut}</button>
         </div>
       )}
+
+      <h2>{t.dataTitle}</h2>
+      <AccountData repo={repo} uid={user.uid} t={t} lang={settings.lang} />
+      <p className="small"><a href={`${PRIVACY_URL}#${settings.lang}`} target="_blank" rel="noopener">{t.privacy}</a></p>
     </div>
   );
 }

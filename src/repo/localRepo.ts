@@ -21,6 +21,18 @@ export function createLocalRepo(storage: Storage = localStorage): Repo {
     async signInEmail() {},
     async resetPassword() {},
     async signOut() {},
+    onProblem() { return () => {}; },
+    async exportData(uid) {
+      const days: Record<string, DayEntry> = {};
+      const pre = `${PREFIX}${uid}:day:`;
+      for (let i = 0; i < storage.length; i++) {
+        const k = storage.key(i)!;
+        if (k.startsWith(pre)) days[k.slice(pre.length)] = JSON.parse(storage.getItem(k)!);
+      }
+      return { settings: read<Partial<Settings>>(`${uid}:settings`), days };
+    },
+    needsPassword() { return false; },
+    async deleteAccount() {}, // there is no account; the settings page does not offer it
     watchSettings(uid, cb) { return sub(() => cb(read<Partial<Settings>>(`${uid}:settings`))); },
     async saveSettings(uid, patch) {
       write(`${uid}:settings`, { ...(read<object>(`${uid}:settings`) ?? {}), ...patch });

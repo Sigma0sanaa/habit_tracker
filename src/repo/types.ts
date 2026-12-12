@@ -11,6 +11,10 @@ export interface PushApi {
   disable(uid: string): Promise<void>;
 }
 
+export interface ExportedData { settings: Partial<Settings> | null; days: Record<string, DayEntry> }
+/** load: something could not be read. save: an entry was rejected. Being offline is neither; entries wait and sync later. */
+export type Problem = 'load' | 'save';
+
 export interface Repo {
   mode: 'local' | 'firebase';
   push?: PushApi; // needs a server, so absent in local mode
@@ -20,6 +24,12 @@ export interface Repo {
   /** Emails a link for choosing a new password. */
   resetPassword(email: string): Promise<void>;
   signOut(): Promise<void>;
+  onProblem(cb: (p: Problem) => void): Unsub;
+  exportData(uid: string): Promise<ExportedData>;
+  /** True when deleting the account needs the password typed again; Google accounts confirm in a Google window. */
+  needsPassword(): boolean;
+  /** Confirms who is asking, then removes every entry, the account and this device's copy. The page must reload afterwards. */
+  deleteAccount(password: string): Promise<void>;
   watchSettings(uid: string, cb: (s: Partial<Settings> | null) => void): Unsub;
   /** Shallow-replaces the given top-level settings fields. */
   saveSettings(uid: string, patch: Partial<Settings>): Promise<void>;

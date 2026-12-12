@@ -21,7 +21,7 @@ export const foodName = (f: FoodItem, lang: Lang) => (lang === 'en' && f.nameEn 
 
 function DebouncedArea({ value, onSave, placeholder, rows }: { value: string; onSave: (v: string) => void; placeholder?: string; rows?: number }) {
   const { text, change, flush } = useDebouncedText(value, onSave);
-  return <textarea className="area" rows={rows} value={text} placeholder={placeholder} onChange={e => change(e.target.value)} onBlur={flush} />;
+  return <textarea className="area" maxLength={20000} rows={rows} value={text} placeholder={placeholder} onChange={e => change(e.target.value)} onBlur={flush} />;
 }
 
 /* ---------------- habits ---------------- */
@@ -335,7 +335,7 @@ export function StudySection({ day, save }: P) {
       <Stepper value={h} step={0.5} max={24} unit={t.h} format={fmtH} onChange={v => save({ study: { hours: v } })} />
       <div>
         <span className="label">{t.subject}</span>
-        <LazyInput value={day.study?.subject ?? ''} onCommit={v => save({ study: { subject: v.trim() } })} />
+        <LazyInput maxLength={1000} value={day.study?.subject ?? ''} onCommit={v => save({ study: { subject: v.trim() } })} />
       </div>
       <div>
         <span className="label">{t.whatDone}</span>
