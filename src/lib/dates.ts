@@ -24,3 +24,8 @@ export function monthDays(year: number, month0: number): string[] {
 export function today(): string {
   return ymd(new Date());
 }
+
+/** The day to show once the date changes: follow today, but keep a past day the user opened. */
+export function rollDay(shown: string, prevToday: string, newToday: string): string {
+  return shown === prevToday ? newToday : shown;
+}

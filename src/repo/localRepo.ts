@@ -19,6 +19,7 @@ export function createLocalRepo(storage: Storage = localStorage): Repo {
     onUser(cb) { cb(user); return () => {}; },
     async signInGoogle() {},
     async signInEmail() {},
+    async resetPassword() {},
     async signOut() {},
     watchSettings(uid, cb) { return sub(() => cb(read<Partial<Settings>>(`${uid}:settings`))); },
     async saveSettings(uid, patch) {

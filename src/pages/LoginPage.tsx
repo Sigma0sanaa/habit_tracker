@@ -12,6 +12,7 @@ const errText = (code: string, lang: Lang) => {
     'auth/invalid-email': 'И-мэйл хаяг буруу байна.',
     'auth/popup-closed-by-user': 'Google цонх хаагдсан. Дахин оролдоно уу.',
     'auth/network-request-failed': 'Интернэт холболтоо шалгана уу.',
+    'auth/too-many-requests': 'Хэт олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу.',
   };
   const en: Record<string, string> = {
     'auth/invalid-credential': 'Wrong email or password.',
@@ -20,6 +21,7 @@ const errText = (code: string, lang: Lang) => {
     'auth/invalid-email': 'That email address is not valid.',
     'auth/popup-closed-by-user': 'The Google window was closed. Try again.',
     'auth/network-request-failed': 'Check your internet connection.',
+    'auth/too-many-requests': 'Too many attempts. Wait a little and try again.',
   };
   return (lang === 'mn' ? mn : en)[code] ?? code;
 };
@@ -31,11 +33,16 @@ export function LoginPage({ repo }: { repo: Repo }) {
   const [email, setEmail] = useState('');
   const [pass, setPass] = useState('');
   const [err, setErr] = useState('');
+  const [info, setInfo] = useState('');
   const [busy, setBusy] = useState(false);
 
   const run = async (fn: () => Promise<void>) => {
-    setErr(''); setBusy(true);
+    setErr(''); setInfo(''); setBusy(true);
     try { await fn(); } catch (e: any) { setErr(errText(e?.code ?? String(e), lang)); } finally { setBusy(false); }
+  };
+  const reset = () => {
+    if (!email.trim()) { setInfo(''); setErr(t.resetNeedEmail); return; }
+    run(async () => { await repo.resetPassword(email.trim()); setInfo(t.resetSent); });
   };
   const switchLang = (l: Lang) => { setLang(l); localStorage.setItem('ht:lang', l); };
 
@@ -56,9 +63,11 @@ export function LoginPage({ repo }: { repo: Repo }) {
           <button className="btn ghost block" disabled={busy} type="submit">{create ? t.signup : t.login}</button>
         </form>
         {err && <p className="err" role="alert">{err}</p>}
+        {info && <p className="small" role="status" style={{ margin: 0 }}>{info}</p>}
+        {!create && <button className="linkbtn small" style={{ justifySelf: 'start' }} disabled={busy} onClick={reset}>{t.forgot}</button>}
         <p className="small muted" style={{ margin: 0 }}>
           {create ? t.haveAccount : t.noAccount}{' '}
-          <button className="linkbtn" onClick={() => setCreate(c => !c)}>{create ? t.login : t.signup}</button>
+          <button className="linkbtn" onClick={() => { setCreate(c => !c); setErr(''); setInfo(''); }}>{create ? t.login : t.signup}</button>
         </p>
         <InstallOffer t={t} />
       </div>

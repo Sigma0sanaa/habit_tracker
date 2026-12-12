@@ -51,7 +51,7 @@ export function Buddy({ day, settings, t, isToday, onAction, onCustomize }: {
       {open && (
         <div className="bubble" role="status" aria-live="polite">
           <div className="bubble-head">
-            <span>{name} · <span className="muted">AI {settings.lang === 'en' ? 'helper' : 'туслах'}</span></span>
+            <span>{name} · <span className="muted">{t.helper}</span></span>
             {list.length > 1 && <span className="muted small">{(idx % list.length) + 1}/{list.length}</span>}
             <button className="x" aria-label={t.changePet} title={t.changePet} onClick={onCustomize}>{Icon.palette}</button>
             <button className="x" aria-label={t.later} onClick={() => setOpen(false)}>{Icon.x}</button>
