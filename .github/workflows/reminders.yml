@@ -1,0 +1,32 @@
+name: Send reminders
+
+# The pet pings people who haven't logged anything for a while (src/lib/reminder.ts).
+# GitHub may start scheduled runs late, and pauses them after 60 days without commits.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reminders
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: reminder/package-lock.json
+      - run: npm ci
+        working-directory: reminder
+      - run: node send.ts
+        working-directory: reminder
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}

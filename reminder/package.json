@@ -1,0 +1,14 @@
+{
+  "name": "habit-tracker-reminder",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node send.ts"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}
