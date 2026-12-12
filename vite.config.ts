@@ -2,8 +2,11 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 
+// Vercel (sets VERCEL=1) serves from the domain root, GitHub Pages from /habit_tracker/.
+const base = process.env.VERCEL ? '/' : '/habit_tracker/';
+
 export default defineConfig({
-  base: '/habit_tracker/',
+  base,
   plugins: [
     react(),
     VitePWA({
@@ -19,13 +22,13 @@ export default defineConfig({
         }],
       },
       manifest: {
-        id: '/habit_tracker/',
+        id: base,
         name: 'Habit Tracker',
         short_name: 'Habits',
         description: 'Өдөр бүрийн дадал, нойр, дасгал, хоол, ажил, хичээлээ бүртгэх апп',
         lang: 'mn',
-        start_url: '/habit_tracker/',
-        scope: '/habit_tracker/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         background_color: '#0f0f10',
         theme_color: '#0f0f10',
