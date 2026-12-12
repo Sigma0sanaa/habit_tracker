@@ -19,6 +19,10 @@ export type CatId = 'health' | 'sleep' | 'water' | 'gym' | 'food' | 'habits' | '
 
 export interface Goals { waterMl: number; sleepH: number; gymMin: number; workH: number; studyH: number }
 
+/** The helper pet: which animal, and its body color as #rrggbb. */
+export type AnimalId = 'bunny' | 'mystic' | 'fox' | 'star' | 'dog';
+export interface Pet { animal: AnimalId; color: string }
+
 export interface Settings {
   habits: Habit[];
   meds: Med[];
@@ -29,7 +33,9 @@ export interface Settings {
   kcalGoal?: number;
   dashboard?: CatId[];    // categories shown on the home screen, in order
   goals?: Goals;
-  buddy?: boolean;        // the little reminder cat (default on)
+  buddy?: boolean;        // show the helper pet on the home screen (default on)
+  pet?: Pet;
+  reminderHours?: number; // phone reminder after this many hours without an entry
 }
 
 export interface Exercise { name: string; sets?: number; reps?: number; weightKg?: number; minutes?: number }

@@ -34,7 +34,18 @@ const mn = {
   noCats: 'Дээрх «+ Нэмэх» товчоор хянах зүйлсээ сонгоорой',
   catDesc: { health: 'Эм, биеийн байдал', sleep: 'Хэдэн цаг унтсан', water: 'Уусан усны хэмжээ', gym: 'Дасгал, хөдөлгөөн', food: 'Хоол, калори', habits: 'Өдөр тутмын дадал', work: 'Ажилласан цаг', study: 'Хичээл, суралцах', mood: 'Үнэлгээ, тэмдэглэл' },
   goals: 'Зорилтууд', waterGoal: 'Ус (мл)', sleepGoal: 'Нойр (цаг)', gymGoal: 'Дасгал (мин)', workGoal: 'Ажил (цаг)', studyGoal: 'Хичээл (цаг)',
-  drink: 'Уух', waterLog: 'Өнөөдөр уусан', buddy: 'Туслах муур', buddyHint: 'Хийгээгүй зүйлсийг тань сануулна', open: 'Нээх', later: 'Дараа',
+  drink: 'Уух', waterLog: 'Өнөөдөр уусан', buddy: 'Туслах амьтан', buddyHint: 'Нүүр дэлгэц дээр хийгээгүй зүйлсийг тань сануулна',
+  petColor: 'Амьтны өнгө', ownColor: 'Өөрийн өнгө', changePet: 'Амьтан солих',
+  reminders: 'Утасны сануулга', remindersHint: 'Удаан бүртгэхгүй бол амьтан тань энэ төхөөрөмж рүү мэдэгдэл явуулна (09:00–22:00, өдөрт 3 хүртэл)',
+  remindAfter: 'Хэдэн цаг бүртгээгүй бол', pushFailed: 'Тохируулж чадсангүй. Интернэтээ шалгаад дахин оролдоорой.',
+  pushWhy: {
+    local: 'Сануулга авахын тулд нэвтэрсэн байх хэрэгтэй. Одоо өгөгдөл зөвхөн энэ төхөөрөмж дээр хадгалагдаж байна.',
+    unconfigured: 'Сануулга хараахан идэвхжээгүй байна (VAPID түлхүүр тохируулаагүй).',
+    install: 'iPhone, iPad дээр: Safari-ийн Share → «Add to Home Screen» хийгээд, дэлгэцнээсээ нээж энд асаагаарай.',
+    unsupported: 'Энэ browser мэдэгдэл дэмждэггүй байна.',
+    denied: 'Мэдэгдлийг хориглосон байна. Browser-ийн тохиргооноос энэ сайтад мэдэгдэл зөвшөөрөөд дахин нээнэ үү.',
+  },
+  open: 'Нээх', later: 'Дараа',
   back: 'Буцах', home: 'Нүүр', prevDay: 'Өмнөх өдөр', goToday: 'Өнөөдөр рүү', hideBar: 'Нуух', showBar: 'Харуулах',
 };
 
@@ -72,7 +83,18 @@ const en: typeof mn = {
   noCats: 'Pick what to track with the «+ Add» button above',
   catDesc: { health: 'Medicine, how you feel', sleep: 'Hours slept', water: 'How much you drank', gym: 'Workout, movement', food: 'Meals, calories', habits: 'Daily habits', work: 'Hours worked', study: 'Study, learning', mood: 'Rating, journal' },
   goals: 'Goals', waterGoal: 'Water (ml)', sleepGoal: 'Sleep (h)', gymGoal: 'Workout (min)', workGoal: 'Work (h)', studyGoal: 'Study (h)',
-  drink: 'Drink', waterLog: 'Drunk today', buddy: 'Helper cat', buddyHint: 'Reminds you what is left to do', open: 'Open', later: 'Later',
+  drink: 'Drink', waterLog: 'Drunk today', buddy: 'Helper pet', buddyHint: 'Reminds you on the home screen what is left to do',
+  petColor: 'Pet color', ownColor: 'Custom color', changePet: 'Change pet',
+  reminders: 'Phone reminders', remindersHint: 'Your pet notifies this device when you haven’t logged for a while (09:00–22:00, up to 3 a day)',
+  remindAfter: 'After this long without an entry', pushFailed: 'Could not set it up. Check your connection and try again.',
+  pushWhy: {
+    local: 'You need to be signed in to get reminders. Right now data is kept on this device only.',
+    unconfigured: 'Reminders are not active yet (no VAPID key configured).',
+    install: 'On iPhone and iPad: in Safari tap Share → “Add to Home Screen”, open the app from there and turn this on.',
+    unsupported: 'This browser does not support notifications.',
+    denied: 'Notifications are blocked. Allow them for this site in your browser settings, then reopen the app.',
+  },
+  open: 'Open', later: 'Later',
   back: 'Back', home: 'Home', prevDay: 'Previous day', goToday: 'Go to today', hideBar: 'Hide', showBar: 'Show',
 };
 

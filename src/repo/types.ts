@@ -3,8 +3,17 @@ import type { DayEntry, Settings } from '../types';
 export type Unsub = () => void;
 export interface AppUser { uid: string; name?: string | null; email?: string | null; photo?: string | null }
 
+/** Phone reminders for this device. */
+export interface PushApi {
+  enable(uid: string): Promise<void>;
+  /** Keep an enabled device's registration current; does nothing otherwise. */
+  refresh(uid: string): Promise<void>;
+  disable(uid: string): Promise<void>;
+}
+
 export interface Repo {
   mode: 'local' | 'firebase';
+  push?: PushApi; // needs a server, so absent in local mode
   onUser(cb: (u: AppUser | null) => void): Unsub;
   signInGoogle(): Promise<void>;
   signInEmail(email: string, password: string, create: boolean): Promise<void>;

@@ -27,9 +27,24 @@ Firebase тохируулаагүй бол өгөгдөл зөвхөн туха�
    ```
 7. **Actions → Deploy to GitHub Pages → Run workflow** (эсвэл `main` руу push).
 
+## Утасны сануулга тохируулах
+
+Амьтан тань удаан бүртгэхгүй бол утсанд мэдэгдэл явуулна. Үүнийг `.github/workflows/reminders.yml` 30 минут тутам ажиллаж илгээнэ. Нэг удаа тохируулна:
+
+1. Firebase → **Project settings → Cloud Messaging → Web Push certificates → Generate key pair**. Гарч ирсэн нийтийн түлхүүрийг (public key) GitHub repo-ийн **Settings → Secrets and variables → Actions → Variables** хэсэгт `VITE_FIREBASE_VAPID_KEY` нэрээр нэмнэ.
+2. Firebase → **Project settings → Service accounts → Generate new private key**. Татагдсан JSON файлын агуулгыг бүтнээр нь мөн хуудасны **Secrets** (Variables биш!) хэсэгт `FIREBASE_SERVICE_ACCOUNT` нэрээр нэмнэ. Дараа нь татсан файлаа устгана. **Энэ түлхүүр бүх хэрэглэгчийн өгөгдөлд хүрдэг: хэнд ч өгөхгүй, repo-д commit хийхгүй.**
+3. **Actions → Deploy to GitHub Pages → Run workflow**.
+4. Апп дээр **Тохиргоо → Утасны сануулга → On**. iPhone дээр (iOS 16.4+) эхлээд Safari-ийн Share → **Add to Home Screen** хийж, тэндээсээ нээнэ.
+
+Шалгах: **Actions → Send reminders → Run workflow**. Log дээр `"reminded"` нь хэдэн хүнд илгээснийг харуулна. 09:00–22:00-д, сонгосон хугацаанд юу ч бүртгээгүй үед л илгээнэ.
+
+GitHub товлосон ажлыг хэдэн минутаар хоцроож болно. Repo-д 60 хоног commit орохгүй бол зогсооно. Тэр үед Actions хуудаснаас **Enable workflow** дарна.
+
 ## Бүтэц
 
 - `src/lib` — калори, огноо, өдөр/сарын тоймын тооцоо (тесттэй)
 - `src/repo` — хадгалалт: Firestore эсвэл localStorage
 - `src/pages` — Өнөөдөр, Сар, Тохиргоо, Нэвтрэх
+- `src/lib/pets.ts`, `src/components/PetFace.tsx` — туслах амьтад, өнгө, зураг
+- `src/lib/reminder.ts` — хэзээ сануулах дүрэм; `reminder/` — илгээгч скрипт; `public/push-sw.js` — мэдэгдэл харуулах
 - `src/data/foods.ts` — хоолны суурь жагсаалт (ккал/100г)
