@@ -1,7 +1,7 @@
 import { initializeApp, type FirebaseOptions } from 'firebase/app';
 import {
   getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut,
 } from 'firebase/auth';
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
@@ -51,6 +51,10 @@ export function createFirestoreRepo(config: FirebaseOptions): Repo {
     async signInEmail(email, password, create) {
       if (create) await createUserWithEmailAndPassword(auth, email, password);
       else await signInWithEmailAndPassword(auth, email, password);
+    },
+    async resetPassword(email) {
+      // Same answer whether or not the account exists, so strangers can't probe for emails.
+      await sendPasswordResetEmail(auth, email).catch(e => { if (e?.code !== 'auth/user-not-found') throw e; });
     },
     async signOut() {
       // The next person on this device must not get this account's reminders.

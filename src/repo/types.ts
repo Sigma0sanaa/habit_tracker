@@ -17,6 +17,8 @@ export interface Repo {
   onUser(cb: (u: AppUser | null) => void): Unsub;
   signInGoogle(): Promise<void>;
   signInEmail(email: string, password: string, create: boolean): Promise<void>;
+  /** Emails a link for choosing a new password. */
+  resetPassword(email: string): Promise<void>;
   signOut(): Promise<void>;
   watchSettings(uid: string, cb: (s: Partial<Settings> | null) => void): Unsub;
   /** Shallow-replaces the given top-level settings fields. */
