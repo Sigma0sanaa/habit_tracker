@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Repo } from '../repo/types';
+import { InstallOffer } from '../components/InstallApp';
 import { DICTS } from '../i18n';
 import type { Lang } from '../types';
 
@@ -59,6 +60,7 @@ export function LoginPage({ repo }: { repo: Repo }) {
           {create ? t.haveAccount : t.noAccount}{' '}
           <button className="linkbtn" onClick={() => setCreate(c => !c)}>{create ? t.login : t.signup}</button>
         </p>
+        <InstallOffer t={t} />
       </div>
     </div>
   );
