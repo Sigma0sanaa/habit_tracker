@@ -20,7 +20,7 @@ describe('reminder run', () => {
   it('reminds quiet accounts, as their pet, and leaves active ones alone', async () => {
     const { log, deps } = fake();
     const r = await run([account('quiet'), account('busy', { lastActivity: now - 60_000 }), { uid: 'none', push: {}, settings: {} }], now, deps);
-    expect(log).toEqual({ sent: ['tok-quiet'], titles: ['🦊 Үнэг'], dropped: [], marked: ['quiet'] });
+    expect(log).toEqual({ sent: ['tok-quiet'], titles: ['Үнэг'], dropped: [], marked: ['quiet'] });
     expect(r).toEqual({ accounts: 3, reminded: 1, dropped: 0, errors: [] });
   });
   it('drops dead tokens without using up a reminder', async () => {
