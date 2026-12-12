@@ -1,14 +1,14 @@
 import type { AnimalId, Lang, Pet } from '../types';
 
 /** Shared by the app and the reminder script, so keep this file free of runtime imports. */
-export interface PetInfo { id: AnimalId; name: Record<Lang, string>; label: Record<Lang, string>; sound: Record<Lang, string>; emoji: string }
+export interface PetInfo { id: AnimalId; name: Record<Lang, string>; label: Record<Lang, string>; sound: Record<Lang, string> }
 
 export const PETS: PetInfo[] = [
-  { id: 'bunny', name: { mn: 'Туулай', en: 'Bunny' }, label: { mn: 'Туулай', en: 'Bunny' }, sound: { mn: 'Хоп хоп', en: 'Hop hop' }, emoji: '🐰' },
-  { id: 'mystic', name: { mn: 'Муур', en: 'Cat' }, label: { mn: 'Гурван нүдтэй муур', en: 'Three-eyed cat' }, sound: { mn: 'Мяу', en: 'Meow' }, emoji: '🐱' },
-  { id: 'fox', name: { mn: 'Үнэг', en: 'Fox' }, label: { mn: 'Үнэг', en: 'Fox' }, sound: { mn: 'Яп яп', en: 'Yip yip' }, emoji: '🦊' },
-  { id: 'star', name: { mn: 'Муур', en: 'Cat' }, label: { mn: 'Одтой муур', en: 'Star cat' }, sound: { mn: 'Мяу', en: 'Meow' }, emoji: '🐱' },
-  { id: 'dog', name: { mn: 'Нохой', en: 'Dog' }, label: { mn: 'Нохой', en: 'Dog' }, sound: { mn: 'Хав хав', en: 'Woof woof' }, emoji: '🐶' },
+  { id: 'bunny', name: { mn: 'Туулай', en: 'Bunny' }, label: { mn: 'Туулай', en: 'Bunny' }, sound: { mn: 'Хоп хоп', en: 'Hop hop' } },
+  { id: 'mystic', name: { mn: 'Муур', en: 'Cat' }, label: { mn: 'Гурван нүдтэй муур', en: 'Three-eyed cat' }, sound: { mn: 'Мяу', en: 'Meow' } },
+  { id: 'fox', name: { mn: 'Үнэг', en: 'Fox' }, label: { mn: 'Үнэг', en: 'Fox' }, sound: { mn: 'Яп яп', en: 'Yip yip' } },
+  { id: 'star', name: { mn: 'Муур', en: 'Cat' }, label: { mn: 'Одтой муур', en: 'Star cat' }, sound: { mn: 'Мяу', en: 'Meow' } },
+  { id: 'dog', name: { mn: 'Нохой', en: 'Dog' }, label: { mn: 'Нохой', en: 'Dog' }, sound: { mn: 'Хав хав', en: 'Woof woof' } },
 ];
 
 export const PET_COLORS: { hex: string; name: Record<Lang, string> }[] = [

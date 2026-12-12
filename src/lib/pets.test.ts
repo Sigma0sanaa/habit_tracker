@@ -78,7 +78,7 @@ describe('reminders', () => {
     expect(shouldRemind(doc({ lastActivity: at(12, 0, 30) }), 4, at(18))).toBe(true);
   });
   it('is signed by the chosen pet', () => {
-    expect(reminderText({ pet: { animal: 'bunny' }, lang: 'mn' }, 0).title).toBe('🐰 Туулай');
+    expect(reminderText({ pet: { animal: 'bunny' }, lang: 'mn' }, 0).title).toBe('Туулай');
     expect(reminderText({}, 1).body).toMatch(/^Мяу! /);
   });
 });

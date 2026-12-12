@@ -55,5 +55,5 @@ export function reminderText(s: { pet?: Partial<Pet>; lang?: Lang }, seed: numbe
   const lines = lang === 'en'
     ? ['I haven’t heard from you in a while. How is your day going?', 'Got a minute? Let’s log your day so far.', 'Water, food, a walk? Tell me what you’ve done today.']
     : ['Чамаас сураг гарахгүй удлаа. Өдөр чинь ямар байна?', 'Нэг минут байна уу? Өдрийн явцаа оруулчихъя.', 'Ус, хоол, алхалт? Өнөөдөр юу хийснээ надад хэлээрэй.'];
-  return { title: `${pet.emoji} ${pet.name[lang]}`, body: `${pet.sound[lang]}! ${lines[seed % lines.length]}` };
+  return { title: pet.name[lang], body: `${pet.sound[lang]}! ${lines[seed % lines.length]}` };
 }
