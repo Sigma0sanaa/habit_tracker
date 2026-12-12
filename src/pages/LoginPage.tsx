@@ -3,28 +3,10 @@ import type { Repo } from '../repo/types';
 import { InstallOffer } from '../components/InstallApp';
 import { DICTS } from '../i18n';
 import type { Lang } from '../types';
+import { authError } from '../lib/authErrors';
+import { PRIVACY_URL } from '../lib/consent';
+import { isInApp } from '../lib/install';
 
-const errText = (code: string, lang: Lang) => {
-  const mn: Record<string, string> = {
-    'auth/invalid-credential': 'И-мэйл эсвэл нууц үг буруу байна.',
-    'auth/email-already-in-use': 'Энэ и-мэйлээр бүртгэл үүссэн байна. Нэвтэрнэ үү.',
-    'auth/weak-password': 'Нууц үг дор хаяж 6 тэмдэгттэй байх ёстой.',
-    'auth/invalid-email': 'И-мэйл хаяг буруу байна.',
-    'auth/popup-closed-by-user': 'Google цонх хаагдсан. Дахин оролдоно уу.',
-    'auth/network-request-failed': 'Интернэт холболтоо шалгана уу.',
-    'auth/too-many-requests': 'Хэт олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу.',
-  };
-  const en: Record<string, string> = {
-    'auth/invalid-credential': 'Wrong email or password.',
-    'auth/email-already-in-use': 'An account with this email exists. Log in instead.',
-    'auth/weak-password': 'Password needs at least 6 characters.',
-    'auth/invalid-email': 'That email address is not valid.',
-    'auth/popup-closed-by-user': 'The Google window was closed. Try again.',
-    'auth/network-request-failed': 'Check your internet connection.',
-    'auth/too-many-requests': 'Too many attempts. Wait a little and try again.',
-  };
-  return (lang === 'mn' ? mn : en)[code] ?? code;
-};
 
 export function LoginPage({ repo }: { repo: Repo }) {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('ht:lang') as Lang) || 'mn');
@@ -38,7 +20,7 @@ export function LoginPage({ repo }: { repo: Repo }) {
 
   const run = async (fn: () => Promise<void>) => {
     setErr(''); setInfo(''); setBusy(true);
-    try { await fn(); } catch (e: any) { setErr(errText(e?.code ?? String(e), lang)); } finally { setBusy(false); }
+    try { await fn(); } catch (e) { setErr(authError(e, lang)); } finally { setBusy(false); }
   };
   const reset = () => {
     if (!email.trim()) { setInfo(''); setErr(t.resetNeedEmail); return; }
@@ -55,7 +37,8 @@ export function LoginPage({ repo }: { repo: Repo }) {
         </div>
         <h1>Habit<br />Tracker</h1>
         <p className="muted" style={{ margin: '0 0 12px' }}>{t.tagline}</p>
-        <button className="btn block" disabled={busy} onClick={() => run(() => repo.signInGoogle())}>{t.withGoogle}</button>
+        {isInApp() && <p className="note" style={{ margin: 0 }}>{t.inAppLogin}</p>}
+        <button className="btn block" disabled={busy || isInApp()} onClick={() => run(() => repo.signInGoogle())}>{t.withGoogle}</button>
         <div className="or">{t.or}</div>
         <form style={{ display: 'grid', gap: 10 }} onSubmit={e => { e.preventDefault(); run(() => repo.signInEmail(email, pass, create)); }}>
           <input className="field" type="email" autoComplete="email" placeholder={t.email} value={email} onChange={e => setEmail(e.target.value)} required />
@@ -69,6 +52,7 @@ export function LoginPage({ repo }: { repo: Repo }) {
           {create ? t.haveAccount : t.noAccount}{' '}
           <button className="linkbtn" onClick={() => { setCreate(c => !c); setErr(''); setInfo(''); }}>{create ? t.login : t.signup}</button>
         </p>
+        <a className="small muted" href={`${PRIVACY_URL}#${lang}`} target="_blank" rel="noopener">{t.privacy}</a>
         <InstallOffer t={t} />
       </div>
     </div>

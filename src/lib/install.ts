@@ -11,13 +11,15 @@ const device = (): Device => ({ ua: navigator.userAgent, platform: navigator.pla
 export const isIOS = ({ ua, platform, touchPoints }: Device = device()) =>
   /iPad|iPhone|iPod/.test(ua) || (platform === 'MacIntel' && touchPoints > 1);
 
+/** Browsers inside Facebook, Messenger and Instagram: they can't install apps, and Google refuses to sign people in there. */
+export const isInApp = (ua = navigator.userAgent) => /FBAN|FBAV|FB_IAB|Instagram/.test(ua);
+
 export const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches;
 
 export function statusFor(d: Device, { standalone, canPrompt }: { standalone: boolean; canPrompt: boolean }): InstallStatus {
   if (standalone) return 'installed';
   if (canPrompt) return 'prompt';
-  // Browsers inside Facebook, Messenger and Instagram cannot install anything.
-  if (/FBAN|FBAV|FB_IAB|Instagram/.test(d.ua)) return 'inapp';
+  if (isInApp(d.ua)) return 'inapp';
   if (isIOS(d)) return 'ios';
   if (/Macintosh/.test(d.ua) && /Version\/[\d.]+ Safari/.test(d.ua)) return 'macSafari';
   return 'manual';

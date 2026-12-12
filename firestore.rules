@@ -1,9 +1,50 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Each user can only read and write their own data.
-    match /users/{uid}/{document=**} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    function owner(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // Each check passes when the field is missing. Entries are never rejected for having
+    // unknown fields, so an older or newer version of the app keeps working.
+    function text(d, k, max) { return !(k in d) || d[k] == null || (d[k] is string && d[k].size() <= max); }
+    function items(d, k, max) { return !(k in d) || (d[k] is list && d[k].size() <= max); }
+    function group(d, k, max) { return !(k in d) || (d[k] is map && d[k].size() <= max); }
+    function part(d, k) { return k in d && d[k] is map ? d[k] : {}; }
+
+    function validDay(d) {
+      return d.size() <= 30
+        && (!('rating' in d) || d.rating == null || d.rating is number)
+        && text(d, 'journal', 20000)
+        && group(d, 'habits', 500)
+        && group(d, 'health', 20) && text(part(d, 'health'), 'note', 20000) && group(part(d, 'health'), 'meds', 300)
+        && group(d, 'gym', 20) && items(part(d, 'gym'), 'exercises', 200)
+        && items(d, 'food', 200)
+        && group(d, 'water', 20) && items(part(d, 'water'), 'log', 300)
+        && group(d, 'work', 20) && text(part(d, 'work'), 'note', 20000)
+        && group(d, 'study', 20) && text(part(d, 'study'), 'note', 20000);
+    }
+    function validSettings(d) {
+      return d.size() <= 50
+        && items(d, 'habits', 500) && items(d, 'meds', 300)
+        && items(d, 'foods', 1000) && items(d, 'exercises', 1000)
+        && items(d, 'dashboard', 30)
+        && group(d, 'theme', 20) && group(d, 'goals', 20) && group(d, 'pet', 10) && group(d, 'consent', 10);
+    }
+    function validPush(d) {
+      return d.size() <= 10 && group(d, 'tokens', 30) && text(d, 'tz', 100);
+    }
+
+    // Each user can only read and write their own data, one document per date.
+    match /users/{uid}/days/{day} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && day.matches('^20[0-9]{2}-[0-9]{2}-[0-9]{2}$') && validDay(request.resource.data);
+    }
+    match /users/{uid}/meta/settings {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validSettings(request.resource.data);
+    }
+    match /users/{uid}/meta/push {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid) && validPush(request.resource.data);
     }
   }
 }

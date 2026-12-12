@@ -1,9 +1,12 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { DayEntry, Settings, Theme } from './types';
-import type { AppUser, Repo } from './repo/types';
+import type { AppUser, Problem, Repo } from './repo/types';
 import { getRepo } from './repo';
 import { withDefaults } from './defaults';
 import { DICTS, type Dict } from './i18n';
+import { needsConsent } from './lib/consent';
+import { ProblemScreen } from './components/Problem';
+import { ConsentPage } from './pages/ConsentPage';
 
 interface Ctx {
   repo: Repo;
@@ -40,7 +43,10 @@ export function AppProvider({ children, login, loading }: { children: ReactNode;
   const [user, setUser] = useState<AppUser | null | undefined>(undefined);
   const [raw, setRaw] = useState<Partial<Settings> | null | undefined>(undefined);
 
-  useEffect(() => { getRepo().then(setRepo); }, []);
+  const [problem, setProblem] = useState<Problem | null>(null);
+
+  useEffect(() => { getRepo().then(setRepo, () => setProblem('load')); }, []);
+  useEffect(() => repo?.onProblem(p => setProblem(old => (old === 'load' ? old : p))), [repo]);
   useEffect(() => repo?.onUser(setUser), [repo]);
   useEffect(() => {
     if (!repo || !user) return;
@@ -51,19 +57,28 @@ export function AppProvider({ children, login, loading }: { children: ReactNode;
   const settings = useMemo(() => withDefaults(raw ?? null), [raw]);
   useEffect(() => {
     applyTheme(settings.theme);
+    if (!raw) return; // not loaded yet: keep the language chosen on the login screen
     document.documentElement.lang = settings.lang;
     localStorage.setItem('ht:lang', settings.lang); // login screen remembers the language
-  }, [settings.theme, settings.lang]);
+  }, [settings.theme, settings.lang, raw]);
 
+  // Never show an empty day in place of one that failed to load: the next entry would overwrite it.
+  if (problem === 'load') return <ProblemScreen onSignOut={repo && user ? () => { repo.signOut().finally(() => window.location.reload()); } : undefined} />;
   if (!repo || user === undefined) return <>{loading}</>;
   if (!user) return <>{login(repo)}</>;
   if (raw === undefined) return <>{loading}</>;
 
+  const t = DICTS[settings.lang];
+  const saveFailed = problem === 'save' && (
+    <div className="toast" role="alert"><span>{t.saveFailed}</span><button className="btn ghost" onClick={() => setProblem(null)}>{t.ok}</button></div>
+  );
+  if (repo.mode === 'firebase' && needsConsent(raw)) return <><ConsentPage repo={repo} uid={user.uid} initialLang={raw?.lang} />{saveFailed}</>;
+
   const value: Ctx = {
-    repo, user, settings, t: DICTS[settings.lang],
+    repo, user, settings, t,
     saveSettings: patch => { repo.saveSettings(user.uid, patch); },
   };
-  return <AppCtx.Provider value={value}>{children}</AppCtx.Provider>;
+  return <AppCtx.Provider value={value}>{children}{saveFailed}</AppCtx.Provider>;
 }
 
 export function useDay(key: string) {

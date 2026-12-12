@@ -52,6 +52,18 @@ Firebase тохируулаагүй бол өгөгдөл зөвхөн туха�
 
 GitHub товлосон ажлыг хэдэн минутаар хоцроож болно. Repo-д 60 хоног commit орохгүй бол зогсооно. Тэр үед Actions хуудаснаас **Enable workflow** дарна.
 
+## Олон нийтэд нээхээс өмнө
+
+1. `public/privacy.html` доторх хоёр `.todo` хэсэгт (монгол, англи) хариуцагчийн нэр, холбоо барих хаягийг бичнэ. Хуульчаар нэг харуулна.
+2. Firebase → **Firestore Database → Rules** дээр шинэ `firestore.rules`-ийг хуулж **Publish** хийнэ. Энэ файл repo-д өөрчлөгдөхөд Firebase дээр өөрөө шинэчлэгддэггүй.
+3. Blaze (төлбөртэй) тарифтай бол Google Cloud → **Billing → Budgets & alerts** дээр төсвийн сэрэмжлүүлэг тавина.
+
+Бодлогын утга өөрчлөгдвөл `src/lib/consent.ts` доторх `POLICY_VERSION`-ийг хамт солино. Тэгвэл хүн бүрээс дахин зөвшөөрөл авна.
+
+## Жинхэнэ өгөгдөлд хүрэлгүй турших
+
+Firebase эмулятор (Java хэрэгтэй): `npx firebase-tools emulators:start --only auth,firestore --project demo-habit`. Дараа нь `.env.local`-д `VITE_FIREBASE_EMULATOR=1`, `VITE_FIREBASE_PROJECT_ID=demo-habit`, `VITE_FIREBASE_API_KEY=fake` гэж тавиад `npm run dev`.
+
 ## Бүтэц
 
 - `src/lib` — калори, огноо, өдөр/сарын тоймын тооцоо (тесттэй)

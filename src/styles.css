@@ -298,7 +298,7 @@ select.field { appearance: none; padding-right: 28px; background-image: linear-g
   display: grid; gap: 22px; transition: padding .25s;
 }
 @media (min-width: 900px) { .dash-main[data-panel='true'] { padding-left: 420px; max-width: 1400px; } }
-@media (max-width: 640px) { .dash:has(.sheet) .datebar, .dash:has(.sheet) .buddy { display: none; } }
+@media (max-width: 640px) { .dash:has(.sheet) .datebar, .dash:has(.sheet) .buddy, .dash:has(.sheet) .fabs { display: none; } }
 @media (max-width: 640px) { .dash-main { padding: calc(env(safe-area-inset-top) + 76px) 66px 170px 14px; } .dash-main .legend { margin-right: -52px; width: calc(100% + 52px); } .timeline { margin-right: -52px; } }
 .dash-when { display: flex; align-items: baseline; gap: 10px; font-family: var(--display); font-size: 22px; letter-spacing: -0.01em; }
 .dash-when b { font-family: var(--body); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
@@ -479,3 +479,16 @@ select.field { appearance: none; padding-right: 28px; background-image: linear-g
 .pet-color.custom input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .row.gap-top { margin-top: 12px; }
 .seg button:disabled { opacity: .4; cursor: default; }
+
+/* ---------- account data, consent, problems ---------- */
+.stack { display: grid; gap: 12px; }
+.errtext { color: #e87b6b; font-size: 14px; margin: 0; }
+.btn.danger { background: #c63d3d; color: #fff; }
+.choices { border: 0; padding: 0; margin: 0; display: grid; gap: 4px; }
+.choices label, .choice { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; font-size: 15px; line-height: 1.4; }
+.choices input, .choice input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); }
+.toast {
+  position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); top: calc(env(safe-area-inset-top) + 12px); width: min(440px, calc(100% - 24px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; font-size: 14px;
+  background: var(--surface); border: 1px solid #c63d3d; border-radius: var(--r-md);
+}
