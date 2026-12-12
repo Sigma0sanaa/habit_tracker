@@ -19,5 +19,6 @@ export function InstallOffer({ t }: { t: Dict }) {
   const status = useSyncExternalStore(subscribeInstall, installStatus);
   if (status === 'installed') return null;
   if (status === 'prompt') return <button className="btn ghost block" onClick={() => promptInstall()}>{t.installApp}</button>;
+  if (status === 'accepted') return <p className="small muted">{t.installHow.accepted}</p>;
   return <details className="small muted"><summary>{t.installApp}</summary><p>{t.installHow[status]}</p></details>;
 }
