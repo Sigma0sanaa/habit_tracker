@@ -35,9 +35,9 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
         id: 'water', cat: 'water', weight: 50 + behind / 20,
         action: { kind: 'water', ml: 250 },
         text: pick([
-          L(lang, `Ус уух цаг боллоо 💧 Өнөөдөр ${ml}/${g.waterMl} мл уусан байна.`, `Time for some water 💧 ${ml}/${g.waterMl} ml so far.`),
+          L(lang, `Ус уух цаг боллоо. Өнөөдөр ${ml}/${g.waterMl} мл уусан байна.`, `Time for some water. ${ml}/${g.waterMl} ml so far.`),
           L(lang, `${sound}~ аяга ус уучих уу? Зорилтоосоо ${Math.round(g.waterMl - ml)} мл дутуу байна.`, `${sound}~ a glass of water? ${Math.round(g.waterMl - ml)} ml to go.`),
-          L(lang, `Цангаж байна уу? Би бол тийм 🐾 ${ml} мл л уусан байна шүү.`, `Thirsty? I am 🐾 Only ${ml} ml today.`),
+          L(lang, `Цангаж байна уу? Би бол тийм. ${ml} мл л уусан байна шүү.`, `Thirsty? I am. Only ${ml} ml today.`),
         ], now),
       });
     }
@@ -46,7 +46,7 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
   if (on('sleep') && h >= 6 && !d?.health?.sleepHours) {
     out.push({
       id: 'sleep', cat: 'sleep', weight: 40, action: { kind: 'open', cat: 'sleep' },
-      text: L(lang, 'Өчигдөр шөнө хэдэн цаг унтсан бэ? Бичээд өгөөч 😴', 'How many hours did you sleep last night? Log it 😴'),
+      text: L(lang, 'Өчигдөр шөнө хэдэн цаг унтсан бэ? Бичээд өгөөч.', 'How many hours did you sleep last night? Log it.'),
     });
   }
 
@@ -55,7 +55,7 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
     if (left.length) {
       out.push({
         id: 'meds', cat: 'health', weight: 70, action: { kind: 'open', cat: 'health' },
-        text: L(lang, `Эмээ уусан уу? 💊 ${left.map(m => m.name).join(', ')}`, `Did you take your medicine? 💊 ${left.map(m => m.name).join(', ')}`),
+        text: L(lang, `Эмээ уусан уу? ${left.map(m => m.name).join(', ')}`, `Did you take your medicine? ${left.map(m => m.name).join(', ')}`),
       });
     }
   }
@@ -63,7 +63,7 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
   if (on('food') && h >= 13 && !(d?.food?.length)) {
     out.push({
       id: 'food', cat: 'food', weight: 35, action: { kind: 'open', cat: 'food' },
-      text: L(lang, 'Өдрийн хоолоо идсэн үү? Юу идсэнээ тэмдэглээрэй 🍲', 'Had lunch? Log what you ate 🍲'),
+      text: L(lang, 'Өдрийн хоолоо идсэн үү? Юу идсэнээ тэмдэглээрэй.', 'Had lunch? Log what you ate.'),
     });
   }
 
@@ -73,10 +73,10 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
       out.push({
         id: 'gym', cat: 'gym', weight: 30 + (h - 15) * 4, action: { kind: 'open', cat: 'gym' },
         text: min
-          ? L(lang, `Сайн байна! ${min} мин хөдөлсөн. Зорилт хүртэл ${g.gymMin - min} мин үлдлээ 💪`, `Nice! ${min} min moved. ${g.gymMin - min} min to your goal 💪`)
+          ? L(lang, `Сайн байна! ${min} мин хөдөлсөн. Зорилт хүртэл ${g.gymMin - min} мин үлдлээ.`, `Nice! ${min} min moved. ${g.gymMin - min} min to your goal.`)
           : pick([
-            L(lang, 'Өнөөдөр дасгал хийгээгүй байна. 15 минут сунгалт хийх үү? 🤸', 'No workout yet today. How about 15 min of stretching? 🤸'),
-            L(lang, 'Босоод жаахан алхчих уу? Би ч гэсэн суунгаа залхлаа 🐾', 'Get up and walk a bit? Even I am tired of sitting 🐾'),
+            L(lang, 'Өнөөдөр дасгал хийгээгүй байна. 15 минут сунгалт хийх үү?', 'No workout yet today. How about 15 min of stretching?'),
+            L(lang, 'Босоод жаахан алхчих уу? Би ч гэсэн суунгаа залхлаа.', 'Get up and walk a bit? Even I am tired of sitting.'),
           ], now),
       });
     }
@@ -96,14 +96,14 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
   if (on('mood') && h >= 20.5 && typeof d?.rating !== 'number') {
     out.push({
       id: 'mood', cat: 'mood', weight: 20, action: { kind: 'open', cat: 'mood' },
-      text: L(lang, 'Өнөөдөр ямар өдөр байв? Үнэлгээ өгөөд хоёр мөр бичээрэй ✍️', 'How was today? Rate it and jot a line ✍️'),
+      text: L(lang, 'Өнөөдөр ямар өдөр байв? Үнэлгээ өгөөд хоёр мөр бичээрэй.', 'How was today? Rate it and jot a line.'),
     });
   }
 
   if (h >= 23 || h < 4) {
     out.push({
       id: 'bed', cat: 'sleep', weight: 60, action: { kind: 'open', cat: 'sleep' },
-      text: L(lang, 'Оройтож байна 🌙 Унтах цаг боллоо, маргааш эрч хүчтэй байя.', 'It’s late 🌙 Time for bed so tomorrow feels great.'),
+      text: L(lang, 'Оройтож байна. Унтах цаг боллоо, маргааш эрч хүчтэй байя.', 'It’s late. Time for bed so tomorrow feels great.'),
     });
   }
 
@@ -120,9 +120,9 @@ export function idleLine(mood: Mood, s: Settings, now: Date): string {
   const sound = petInfo(petOf(s).animal).sound[lang];
   if (mood === 'happy') {
     return pick([
-      L(lang, 'Бүгдийг хийчихсэн байна! Чи гоё ✨', 'All caught up! You’re doing great ✨'),
-      L(lang, `${sound}~ одоогоор сануулах зүйл алга 🐾`, `${sound}~ nothing to remind you right now 🐾`),
+      L(lang, 'Бүгдийг хийчихсэн байна! Чи гоё.', 'All caught up! You’re doing great.'),
+      L(lang, `${sound}~ одоогоор сануулах зүйл алга.`, `${sound}~ nothing to remind you right now.`),
     ], now);
   }
-  return L(lang, 'Над дээр дарвал дараагийн сануулгыг хэлнэ 🐾', 'Tap me for the next reminder 🐾');
+  return L(lang, 'Над дээр дарвал дараагийн сануулгыг хэлнэ.', 'Tap me for the next reminder.');
 }

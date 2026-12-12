@@ -360,7 +360,6 @@ export function RatingBlock({ day, save }: P) {
             style={{ height: 22 + n * 4.4 }} onClick={() => save({ rating: r === n ? null : n })}>{n}</button>
         ))}
       </div>
-      <div className="scale-ends"><span>😞</span><span>😊</span></div>
       <span className="label">{t.journal}</span>
       <DebouncedArea rows={5} value={day.journal ?? ''} onSave={v => save({ journal: v })} placeholder={t.journalPh} />
     </div>
