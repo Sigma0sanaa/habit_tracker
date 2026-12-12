@@ -23,7 +23,7 @@ export interface Settings {
   habits: Habit[];
   meds: Med[];
   foods: FoodItem[];      // user-added foods only
-  exercises: string[];    // exercise name suggestions
+  exercises: string[];    // user-added names; may also hold old defaults (see customExercises)
   theme: Theme;
   lang: Lang;
   kcalGoal?: number;

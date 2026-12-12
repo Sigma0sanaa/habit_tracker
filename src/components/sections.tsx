@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DayEntry, Exercise, FoodItem, Lang, Unit } from '../types';
 import { useApp, useDebouncedText } from '../store';
 import { Check, Icon, LazyInput, Section, Stepper, fmtH } from './ui';
 import { BASE_FOODS } from '../data/foods';
+import { EXERCISES, MUSCLES, customExercises, searchExercises, type ExerciseHit } from '../data/exercises';
 import { kcalFor, gramsFor, num, unitsFor } from '../lib/calories';
 import { DEFAULT_GOALS, newId } from '../defaults';
 import { hhmm } from '../lib/categories';
@@ -137,8 +138,52 @@ export function WaterSection({ day, save }: P) {
 }
 
 /* ---------------- gym ---------------- */
-export function GymSection({ day, save }: P) {
+/** Pick a muscle group, then one of its exercises. Searching looks through every group. */
+function ExercisePicker({ onPick, onClose }: { onPick: (name: string) => void; onClose: () => void }) {
   const { settings, t } = useApp();
+  const [muscle, setMuscle] = useState<ExerciseHit['muscle'] | null>(null);
+  const [q, setQ] = useState('');
+  const mine = customExercises(settings.exercises);
+  const groups: ExerciseHit['muscle'][] = mine.length > 0 ? [...MUSCLES, 'mine'] : MUSCLES;
+  const typed = q.trim();
+  const hits = searchExercises(q, settings.exercises);
+  const inGroup = (m: ExerciseHit['muscle']) => (m === 'mine' ? mine : EXERCISES[m]).map(name => ({ name, muscle: m }));
+  const shown: ExerciseHit[] = typed ? hits : muscle ? inGroup(muscle) : [];
+  // On a phone the list opens below the fold: bring the picker into view when it changes.
+  const box = useRef<HTMLDivElement>(null);
+  const searching = typed !== '';
+  useEffect(() => { box.current?.scrollIntoView({ block: 'nearest' }); }, [muscle, searching]);
+  const exact = hits.some(h => h.name.toLowerCase() === typed.toLowerCase());
+  return (
+    <div className="picked" ref={box}>
+      <div className="row between">
+        <span className="label" style={{ margin: 0 }}>{t.pickMuscle}</span>
+        <button className="x" aria-label={t.cancel} onClick={onClose}>{Icon.x}</button>
+      </div>
+      <div className="chips">
+        {groups.map(m => (
+          <button key={m} className="chip" aria-pressed={!typed && muscle === m} onClick={() => { setMuscle(m); setQ(''); }}>{t.muscles[m]}</button>
+        ))}
+      </div>
+      <input className="field" value={q} placeholder={t.searchExercise} aria-label={t.searchExercise} onChange={e => setQ(e.target.value)} />
+      {(shown.length > 0 || typed) && (
+        <div className="suggest" key={typed || muscle} style={{ marginTop: 0 }}>
+          {shown.map(e => (
+            <button key={e.name} onClick={() => onPick(e.name)}>
+              <span>{e.name}</span>
+              {typed && <span className="muted small">{t.muscles[e.muscle]}</span>}
+            </button>
+          ))}
+          {typed && !exact && <button onClick={() => onPick(typed)}><span>+ «{typed}»</span><span className="muted small">{t.add}</span></button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function GymSection({ day, save }: P) {
+  const { t } = useApp();
+  const [picking, setPicking] = useState(false);
   const minutes = day.gym?.minutes ?? 0;
   const list = day.gym?.exercises ?? [];
   const setList = (next: Exercise[]) => save({ gym: { exercises: next } });
@@ -153,10 +198,9 @@ export function GymSection({ day, save }: P) {
           onChange={v => save({ gym: { minutes: v } })} />
       </div>
       <div className="items">
-        <datalist id="ex-names">{settings.exercises.map(n => <option key={n} value={n} />)}</datalist>
         {list.map((e, i) => (
           <div className="ex" key={i}>
-            <LazyInput className="nm-in" value={e.name} list="ex-names" placeholder={t.exName}
+            <LazyInput className="nm-in" value={e.name} placeholder={t.exName}
               onCommit={v => patchEx(i, { name: v.trim() })} />
             <button className="x" aria-label={t.remove} onClick={() => setList(list.filter((_, j) => j !== i))}>{Icon.x}</button>
             <div className="nums">
@@ -167,7 +211,9 @@ export function GymSection({ day, save }: P) {
             </div>
           </div>
         ))}
-        <button className="btn ghost" onClick={() => setList([...list, { name: '' }])}>+ {t.addExercise}</button>
+        {picking
+          ? <ExercisePicker onClose={() => setPicking(false)} onPick={name => { setList([...list, { name }]); setPicking(false); }} />
+          : <button className="btn ghost" onClick={() => setPicking(true)}>+ {t.addExercise}</button>}
       </div>
     </Section>
   );

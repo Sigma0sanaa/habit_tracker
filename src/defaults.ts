@@ -27,11 +27,7 @@ export function defaultSettings(): Settings {
     ],
     meds: [],
     foods: [],
-    exercises: [
-      'Squat', 'Bench press', 'Deadlift', 'Pull-up', 'Push-up', 'Shoulder press',
-      'Barbell row', 'Lat pulldown', 'Biceps curl', 'Triceps pushdown', 'Leg press',
-      'Lunges', 'Plank', 'Running', 'Treadmill', 'Cycling', 'Jump rope', 'Stretching',
-    ],
+    exercises: [],
     theme: THEME_PRESETS[0].theme,
     lang: 'mn',
     kcalGoal: 2200,

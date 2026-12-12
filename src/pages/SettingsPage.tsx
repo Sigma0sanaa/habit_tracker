@@ -4,6 +4,7 @@ import { DEFAULT_GOALS, THEME_PRESETS, newId } from '../defaults';
 import type { Goals } from '../types';
 import { Icon, LazyInput } from '../components/ui';
 import { num } from '../lib/calories';
+import { customExercises } from '../data/exercises';
 import type { Theme } from '../types';
 
 function Adder({ placeholder, onAdd, extra }: { placeholder: string; onAdd: (name: string, extra: string) => void; extra?: string }) {
@@ -118,7 +119,7 @@ export function SettingsPage() {
 
       <h2>{t.manageExercises}</h2>
       <div className="chips">
-        {settings.exercises.map(e => (
+        {customExercises(settings.exercises).map(e => (
           <span key={e} className="chip">{e}<button className="x" style={{ width: 22, height: 22, marginRight: -8 }} aria-label={t.remove}
             onClick={() => saveSettings({ exercises: settings.exercises.filter(x => x !== e) })}>{Icon.x}</button></span>
         ))}
