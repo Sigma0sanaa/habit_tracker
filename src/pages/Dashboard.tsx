@@ -96,7 +96,7 @@ export function Dashboard({ dayKey, setDayKey, openMonth, openSettings }: {
       )}
 
       <DateBar dayKey={dayKey} setDayKey={setDayKey} />
-      {settings.buddy !== false && <Buddy day={day} settings={settings} t={t} isToday={isToday} onAction={onNudge} />}
+      {settings.buddy !== false && <Buddy day={day} settings={settings} t={t} isToday={isToday} onAction={onNudge} onCustomize={openSettings} />}
       {picker && <CategoryPicker onClose={() => setPicker(false)} />}
     </div>
   );
