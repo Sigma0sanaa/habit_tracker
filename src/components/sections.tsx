@@ -4,7 +4,7 @@ import { useApp, useDebouncedText } from '../store';
 import { Check, Icon, LazyInput, Section, Stepper, fmtH } from './ui';
 import { BASE_FOODS } from '../data/foods';
 import { EXERCISES, MUSCLES, customExercises, searchExercises, type ExerciseHit } from '../data/exercises';
-import { kcalFor, gramsFor, num, unitsFor } from '../lib/calories';
+import { kcalFor, proteinFor, totalProtein, gramsFor, num, unitsFor } from '../lib/calories';
 import { DEFAULT_GOALS, newId } from '../defaults';
 import { hhmm } from '../lib/categories';
 
@@ -225,6 +225,7 @@ export function FoodSection({ day, save }: P) {
   const lang = settings.lang;
   const logs = day.food ?? [];
   const total = logs.reduce((a, f) => a + (f.kcal || 0), 0);
+  const protein = totalProtein(logs);
   const goal = settings.kcalGoal || 0;
   const [q, setQ] = useState('');
   const [picked, setPicked] = useState<FoodItem | null>(null);
@@ -246,10 +247,11 @@ export function FoodSection({ day, save }: P) {
     if (!picked) return;
     const a = num(amount);
     if (!a) return;
-    save({ food: [...logs, { id: newId(), foodId: picked.id, name: foodName(picked, lang), amount: a, unit, grams: Math.round(gramsFor(picked, a, unit)), kcal: kcalFor(picked, a, unit), at: hhmm() }] });
+    save({ food: [...logs, { id: newId(), foodId: picked.id, name: foodName(picked, lang), amount: a, unit, grams: Math.round(gramsFor(picked, a, unit)), kcal: kcalFor(picked, a, unit), protein: proteinFor(picked, a, unit), at: hhmm() }] });
     setPicked(null);
   };
   const preview = picked ? kcalFor(picked, num(amount), unit) : 0;
+  const previewProtein = picked ? proteinFor(picked, num(amount), unit) : undefined;
 
   return (
     <Section id="food" icon={Icon.food} title={t.food} summary={total ? <><b>{total}</b> {t.kcal}</> : '—'}>
@@ -259,11 +261,13 @@ export function FoodSection({ day, save }: P) {
           <div className={`kbar ${total > goal ? 'over' : ''}`} style={{ marginTop: 6 }}><i style={{ width: `${Math.min(100, (total / goal) * 100)}%` }} /></div>
         </div>
       )}
+      {logs.length > 0 && <div className="row between small"><span className="muted">{t.protein}</span><span>{protein} {t.g}</span></div>}
       {logs.length === 0 ? <p className="muted small" style={{ margin: 0 }}>{t.noFood}</p> : (
         <div className="items">
           {logs.map(f => (
             <div className="item" key={f.id}>
               <span className="nm">{f.name} <span className="muted small">{f.amount} {t[f.unit]}{f.unit !== 'g' && ` · ${f.grams}${t.g}`}</span></span>
+              {f.protein !== undefined && <span className="muted small">{t.protein.toLowerCase()} {f.protein}{t.g}</span>}
               <span className="kc">{f.kcal}</span>
               <button className="x" aria-label={t.remove} onClick={() => save({ food: logs.filter(x => x.id !== f.id) })}>{Icon.x}</button>
             </div>
@@ -283,7 +287,7 @@ export function FoodSection({ day, save }: P) {
             </div>
           </div>
           <div className="row between">
-            <span className="muted small">≈ <span style={{ color: 'var(--text)', fontFamily: 'var(--display)', fontSize: 16 }}>{preview}</span> {t.kcal}</span>
+            <span className="muted small">≈ <span style={{ color: 'var(--text)', fontFamily: 'var(--display)', fontSize: 16 }}>{preview}</span> {t.kcal}{previewProtein !== undefined && ` · ${t.protein.toLowerCase()} ${previewProtein}${t.g}`}</span>
             <button className="btn" onClick={add} disabled={!num(amount)}>{t.addFood}</button>
           </div>
         </div>

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { num, kcalFor, gramsFor } from './calories';
+import { num, kcalFor, proteinFor, totalProtein, gramsFor } from './calories';
 import { monthDays, addDays, ymd } from './dates';
 import { dayReview, monthReview } from './review';
 import { BASE_FOODS } from '../data/foods';
@@ -25,6 +25,14 @@ describe('calories', () => {
   it('kcal for pieces', () => {
     expect(gramsFor(buuz, 3, 'pcs')).toBe(150);
     expect(kcalFor(buuz, 3, 'pcs')).toBe(Math.round(150 * buuz.kcalPer100g / 100));
+  });
+  it('protein: scales with amount, unknown stays undefined', () => {
+    const egg = { id: 'e', name: 'e', kcalPer100g: 145, proteinPer100g: 12.5, gramsPerPcs: 50 };
+    expect(proteinFor(egg, 3, 'pcs')).toBe(18.8);
+    expect(proteinFor({ ...egg, proteinPer100g: 0 }, 1, 'pcs')).toBe(0);
+    expect(proteinFor({ ...egg, proteinPer100g: undefined }, 1, 'pcs')).toBeUndefined();
+    const log = { id: '1', name: 'x', amount: 1, unit: 'g' as const, grams: 1, kcal: 1 };
+    expect(totalProtein([{ ...log, protein: 0.1 }, { ...log, protein: 0.2 }, log])).toBe(0.3);
   });
   it('kcal for grams', () => {
     expect(kcalFor({ id: 'x', name: 'x', kcalPer100g: 200 }, 50, 'g')).toBe(100);
