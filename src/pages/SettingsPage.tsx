@@ -3,6 +3,8 @@ import { applyTheme, useApp } from '../store';
 import { DEFAULT_GOALS, THEME_PRESETS, newId } from '../defaults';
 import type { Goals } from '../types';
 import { Icon, LazyInput } from '../components/ui';
+import { PetPicker } from '../components/PetPicker';
+import { ReminderSettings } from '../components/ReminderSettings';
 import { num } from '../lib/calories';
 import { customExercises } from '../data/exercises';
 import type { Theme } from '../types';
@@ -55,6 +57,18 @@ export function SettingsPage() {
         <button aria-pressed={settings.lang === 'en'} onClick={() => saveSettings({ lang: 'en' })}>English</button>
       </div>
 
+      <h2>{t.buddy}</h2>
+      <PetPicker />
+      <div className="row between">
+        <span className="small muted">{t.buddyHint}</span>
+        <div className="seg">
+          <button aria-pressed={settings.buddy !== false} onClick={() => saveSettings({ buddy: true })}>On</button>
+          <button aria-pressed={settings.buddy === false} onClick={() => saveSettings({ buddy: false })}>Off</button>
+        </div>
+      </div>
+
+      <ReminderSettings />
+
       <h2>{t.goals}</h2>
       <div className="editlist">
         {([['waterMl', t.waterGoal], ['sleepH', t.sleepGoal], ['gymMin', t.gymGoal], ['workH', t.workGoal], ['studyH', t.studyGoal]] as [keyof Goals, string][]).map(([k, lbl]) => (
@@ -64,15 +78,6 @@ export function SettingsPage() {
               onCommit={v => saveSettings({ goals: { ...DEFAULT_GOALS, ...settings.goals, [k]: num(v) || DEFAULT_GOALS[k] } })} />
           </div>
         ))}
-      </div>
-
-      <h2>{t.buddy}</h2>
-      <div className="row between">
-        <span className="small muted">{t.buddyHint}</span>
-        <div className="seg">
-          <button aria-pressed={settings.buddy !== false} onClick={() => saveSettings({ buddy: true })}>On</button>
-          <button aria-pressed={settings.buddy === false} onClick={() => saveSettings({ buddy: false })}>Off</button>
-        </div>
       </div>
 
       <h2>{t.manageHabits}</h2>

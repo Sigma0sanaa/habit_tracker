@@ -1,4 +1,6 @@
 import type { CatId, Goals, Settings, Theme } from './types';
+import { DEFAULT_PET, petOf } from './lib/pets';
+import { DEFAULT_REMINDER_HOURS } from './lib/reminder';
 
 export const DEFAULT_DASHBOARD: CatId[] = ['sleep', 'water', 'gym', 'food', 'health', 'habits'];
 export const DEFAULT_GOALS: Goals = { waterMl: 2000, sleepH: 8, gymMin: 30, workH: 8, studyH: 2 };
@@ -34,6 +36,8 @@ export function defaultSettings(): Settings {
     dashboard: DEFAULT_DASHBOARD,
     goals: DEFAULT_GOALS,
     buddy: true,
+    pet: DEFAULT_PET,
+    reminderHours: DEFAULT_REMINDER_HOURS,
   };
 }
 
@@ -41,5 +45,5 @@ export function defaultSettings(): Settings {
 export function withDefaults(s: Partial<Settings> | null): Settings {
   const d = defaultSettings();
   if (!s) return d;
-  return { ...d, ...s, theme: { ...d.theme, ...(s.theme ?? {}) }, goals: { ...DEFAULT_GOALS, ...(s.goals ?? {}) } };
+  return { ...d, ...s, theme: { ...d.theme, ...(s.theme ?? {}) }, goals: { ...DEFAULT_GOALS, ...(s.goals ?? {}) }, pet: petOf(s) };
 }

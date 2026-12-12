@@ -1,8 +1,9 @@
 import type { CatId, DayEntry, Lang, Settings } from '../types';
 import { DEFAULT_GOALS } from '../defaults';
+import { petInfo, petOf } from './pets';
 
 /**
- * The helper cat's brain: looks at what is logged today and what time it is,
+ * The helper pet's brain: looks at what is logged today and what time it is,
  * and returns gentle reminders for what is still left, most urgent first.
  * Rule-based on purpose: it works offline and never sends your data anywhere.
  */
@@ -19,6 +20,7 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
   const cats = s.dashboard ?? [];
   const on = (c: CatId) => cats.includes(c);
   const lang = s.lang;
+  const sound = petInfo(petOf(s).animal).sound[lang];
   const g = { ...DEFAULT_GOALS, ...(s.goals ?? {}) };
   const h = now.getHours() + now.getMinutes() / 60;
   const out: Nudge[] = [];
@@ -34,7 +36,7 @@ export function nudges(d: DayEntry | undefined, s: Settings, now: Date): Nudge[]
         action: { kind: 'water', ml: 250 },
         text: pick([
           L(lang, `Ус уух цаг боллоо 💧 Өнөөдөр ${ml}/${g.waterMl} мл уусан байна.`, `Time for some water 💧 ${ml}/${g.waterMl} ml so far.`),
-          L(lang, `Мяу~ аяга ус уучих уу? Зорилтоосоо ${Math.round(g.waterMl - ml)} мл дутуу байна.`, `Meow~ a glass of water? ${Math.round(g.waterMl - ml)} ml to go.`),
+          L(lang, `${sound}~ аяга ус уучих уу? Зорилтоосоо ${Math.round(g.waterMl - ml)} мл дутуу байна.`, `${sound}~ a glass of water? ${Math.round(g.waterMl - ml)} ml to go.`),
           L(lang, `Цангаж байна уу? Би бол тийм 🐾 ${ml} мл л уусан байна шүү.`, `Thirsty? I am 🐾 Only ${ml} ml today.`),
         ], now),
       });
@@ -113,11 +115,13 @@ export function moodOf(list: Nudge[]): Mood {
   return list.length >= 3 ? 'worried' : 'calm';
 }
 
-export function idleLine(mood: Mood, lang: Lang, now: Date): string {
+export function idleLine(mood: Mood, s: Settings, now: Date): string {
+  const lang = s.lang;
+  const sound = petInfo(petOf(s).animal).sound[lang];
   if (mood === 'happy') {
     return pick([
       L(lang, 'Бүгдийг хийчихсэн байна! Чи гоё ✨', 'All caught up! You’re doing great ✨'),
-      L(lang, 'Мяу~ одоогоор сануулах зүйл алга 🐾', 'Meow~ nothing to remind you right now 🐾'),
+      L(lang, `${sound}~ одоогоор сануулах зүйл алга 🐾`, `${sound}~ nothing to remind you right now 🐾`),
     ], now);
   }
   return L(lang, 'Над дээр дарвал дараагийн сануулгыг хэлнэ 🐾', 'Tap me for the next reminder 🐾');

@@ -29,6 +29,7 @@ export const Icon = {
   menu: P(<path d="M4.5 7h15M4.5 12h15M4.5 17h15" />),
   layers: P(<><path d="m12 4 8.5 4.5L12 13 3.5 8.5Z" /><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16 12 20.5 20.5 16" /></>),
   target: P(<><circle cx="12" cy="12" r="7" /><circle cx="12" cy="12" r="2.2" /><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5" /></>),
+  palette: P(<><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.6-2.2-.5-1.6.4-2.8 2-2.800h2c1.7 0 2.9-1.3 2.9-3.2 0-4.9-3.8-8.8-8.5-8.800Z" /><path d="M7.5 12h.01M9.5 8h.01M14.5 8h.01" /></>),
   up: P(<path d="m7 14.5 5-5 5 5" />),
   down: P(<path d="m7 9.5 5 5 5-5" />),
   toEnd: P(<><path d="m6 6.5 7 5.5-7 5.5Z" fill="currentColor" /><path d="M17 6v12" /></>),
