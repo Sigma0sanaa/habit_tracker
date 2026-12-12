@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       workbox: {
         importScripts: ['push-sw.js'],
         globIgnores: ['push-sw.js'],
@@ -19,15 +19,21 @@ export default defineConfig({
         }],
       },
       manifest: {
+        id: '/habit_tracker/',
         name: 'Habit Tracker',
         short_name: 'Habits',
+        description: 'Өдөр бүрийн дадал, нойр, дасгал, хоол, ажил, хичээлээ бүртгэх апп',
+        lang: 'mn',
         start_url: '/habit_tracker/',
         scope: '/habit_tracker/',
         display: 'standalone',
         background_color: '#0f0f10',
         theme_color: '#0f0f10',
         icons: [
-          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'icon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
       },
     }),

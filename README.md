@@ -4,6 +4,18 @@
 
 **App:** https://sigma0sanaa.github.io/habit_tracker/
 
+## Утас, laptop дээр суулгах
+
+Утасны камераар QR кодыг уншуулах эсвэл дээрх холбоосыг нээгээд:
+
+<img src="docs/app-qr.png" alt="Аппын QR код" width="200">
+
+- **Android (Chrome), Windows / Mac laptop (Chrome, Edge):** нэвтрэх хуудас эсвэл **Тохиргоо → Апп суулгах → Суулгах**.
+- **iPhone, iPad:** Share товч → **Add to Home Screen → Add**.
+- **Mac (Safari):** File → **Add to Dock**.
+
+Facebook, Messenger, Instagram дотроос нээсэн бол эхлээд Safari эсвэл Chrome-оор нээнэ. Шинэ хувилбар гарахад апп өөрөө шинэчлэгдэнэ.
+
 ## Ажиллуулах
 
 ```bash

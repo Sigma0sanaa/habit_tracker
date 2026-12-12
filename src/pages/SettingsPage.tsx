@@ -4,6 +4,7 @@ import { DEFAULT_GOALS, THEME_PRESETS, newId } from '../defaults';
 import type { Goals } from '../types';
 import { Icon, LazyInput } from '../components/ui';
 import { PetPicker } from '../components/PetPicker';
+import { InstallApp } from '../components/InstallApp';
 import { ReminderSettings } from '../components/ReminderSettings';
 import { num } from '../lib/calories';
 import { customExercises } from '../data/exercises';
@@ -56,6 +57,9 @@ export function SettingsPage() {
         <button aria-pressed={settings.lang === 'mn'} onClick={() => saveSettings({ lang: 'mn' })}>Монгол</button>
         <button aria-pressed={settings.lang === 'en'} onClick={() => saveSettings({ lang: 'en' })}>English</button>
       </div>
+
+      <h2>{t.installApp}</h2>
+      <InstallApp t={t} />
 
       <h2>{t.buddy}</h2>
       <PetPicker />
