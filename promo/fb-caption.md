@@ -16,11 +16,11 @@
 
 📲 Суулгах (Store-оос татах шаардлагагүй)
 👉 https://habit-tracker-iota-flax-37.vercel.app/
-• Android, компьютер: Chrome-оор нээгээд ⋮ → Install app
+• Android, компьютер: Chrome-оор нээгээд ⋮ → Install app (эсвэл Add to Home screen)
 • iPhone: Safari-аар нээгээд Share → Add to Home Screen
 Эсвэл зураг дээрх QR-ыг утасныхаа камераар уншуулаарай.
 
-⚠️ Холбоос Facebook дотроо нээгдвэл баруун дээд талын ⋯ → «Open in browser» (эсвэл «Open in Chrome / Safari») дарна уу. Facebook-ийн дотоод цонхонд апп суудаггүй, Google-ээр нэвтэрч болдоггүй.
+⚠️ Холбоос Facebook дотроо нээгдвэл баруун дээд талын ⋯ (эсвэл ⋮) → «Open in browser» (эсвэл «Open in Chrome / Safari») дарна уу. Facebook-ийн дотоод цонхонд апп суудаггүй, Google-ээр нэвтэрч болдоггүй.
 
 Туршаад санал хүсэлтээ коммент дээр үлдээгээрэй 🙌
 

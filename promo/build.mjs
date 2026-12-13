@@ -39,6 +39,10 @@ await page.screenshot({ path: here('poster.png'), clip: { x: 0, y: 0, width: W, 
 await browser.close();
 
 const fails = [];
+// Claims must match the app: default helper is a cat (src/lib/pets.ts), Android menu may say either label (src/i18n.ts installHow.android).
+const text = readFileSync(here('poster.html'), 'utf8');
+if (/туслах туулай/i.test(text)) fails.push('claim: helper is not always a bunny');
+if (!/Add to Home screen/.test(text)) fails.push('claim: Android step must also name "Add to Home screen"');
 const png = PNG.sync.read(readFileSync(here('poster.png')));
 if (png.width !== W || png.height !== H) fails.push(`size ${png.width}x${png.height}`);
 const code = jsQR(new Uint8ClampedArray(png.data), png.width, png.height);
