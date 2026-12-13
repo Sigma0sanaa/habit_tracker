@@ -1,3 +1,5 @@
+<img src="public/icon-192.png" alt="Habit Tracker лого" width="96">
+
 # Habit Tracker
 
 Өдөр бүрийн дадал, нойр, gym, хоол (калори), ажил, хичээл, эм, өдрийн үнэлгээгээ бүртгэх tracker. Утас, laptop хооронд Firebase-ээр sync хийгдэнэ. Монгол / English.
