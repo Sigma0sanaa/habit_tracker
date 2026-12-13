@@ -18,7 +18,7 @@
 - Апп-ын `package.json`-д dependency нэмэхгүй.
 
 ## Review Focus
-1. QR бага нягтралтай FB шахалтын дараа уншигдах эсэх → quiet zone 4 модуль, ECC level M, хамгийн багадаа 300px.
+1. QR бага нягтралтай FB шахалтын дараа уншигдах эсэх → quiet zone 4 модуль, ECC level M, хамгийн багадаа 280px.
 2. Фонт ачаалагдаагүй үед fallback-аар текст хальж гарах → build `document.fonts.ready` хүлээж, overflow шалгана.
 3. Кирилл үсэг Unbounded-д байх эсэх → `&subset` биш, `text=` хэрэглэхгүй; build дээр фонт ачаалагдсан эсэхийг `document.fonts.check` шалгана.
 4. FB дотоод browser → тайлбарт «Open in browser» мөр байх (Task 2 шалгана).
